@@ -16,6 +16,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ScrollStory />
+      <Stats />
       <GrowthStack />
       <Ecosystem />
       <ResultsShowcase />
@@ -23,7 +24,6 @@ export default function HomePage() {
       <ProductStack />
       <Services />
       <CaseStudies />
-      <Stats />
       <Testimonials />
       <FinalCTA />
     </>
