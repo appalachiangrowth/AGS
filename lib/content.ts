@@ -125,8 +125,14 @@ export const nav = {
   ],
 };
 
-/** Names shown in the hero marquee. TODO: swap text for real SVG logos when available. */
-export const marquee = ["Peerless Auto Sales", "Happy Motors", "Tabibistan", "AGS Rugs", "Indoor Golf", "AGS Automotive", "Dealer Portal"];
+/** Client and product logos shown in the strip under the homepage hero. `h` is the display height in px (balances wide vs tall marks). */
+export const marquee = [
+  { name: "Peerless Auto Sales", src: "/clients/peerless-auto-sales.webp", w: 778, h: 200, display: 42 },
+  { name: "Happy Motors", src: "/clients/happy-motors.webp", w: 321, h: 200, display: 56 },
+  { name: "Tabibistan", src: "/clients/tabibistan.webp", w: 234, h: 200, display: 62 },
+  { name: "Salem Golf Zone", src: "/clients/salem-golf-zone.webp", w: 306, h: 200, display: 56 },
+  { name: "AGS Automotive", src: "/brand/ags-automotive-logo.webp", w: 900, h: 409, display: 48 },
+];
 
 /** The four services shown in the pinned 3D-cube section right after the hero. */
 export const storySteps = [
