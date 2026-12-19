@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 /**
  * "Results & Case Studies — Real work. Measurable progress."
@@ -128,7 +129,9 @@ export function ResultsShowcase() {
 
   // scroll parallax: the stage turns a few degrees while the section passes
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const rzRaw = useTransform(scrollYProgress, [0, 1], reduce ? [-45, -45] : [-49, -41]);
+  // phones keep the floor still: turning a large 3D floor on every scroll frame is too heavy for mobile GPUs
+  const still = useIsMobile();
+  const rzRaw = useTransform(scrollYProgress, [0, 1], reduce || still ? [-45, -45] : [-49, -41]);
   const rz = useSpring(rzRaw, { stiffness: 60, damping: 20 });
   const floorTransform = useMotionTemplate`scale(1.08) rotateX(60deg) rotateZ(${rz}deg)`;
 

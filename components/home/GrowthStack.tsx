@@ -246,7 +246,7 @@ function FlyCard({ f, i, progress, reduce, origin, cardW, big }: { f: Feature; i
   const filter = useTransform(blurPx, (b) => `blur(${b.toFixed(1)}px)`);
 
   return (
-    <motion.div style={{ x, y, scale, opacity, filter, width: cardW, marginLeft: -cardW / 2 }} className="absolute top-0 will-change-transform">
+    <motion.div style={{ x, y, scale, opacity, filter: big ? "none" : filter, width: cardW, marginLeft: -cardW / 2 }} className="absolute top-0 will-change-transform">
       <FeatureCard f={f} big={big} />
     </motion.div>
   );

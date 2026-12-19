@@ -154,3 +154,17 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones, tablets and touch screens: frosted-glass (backdrop-filter) is re-rendered on every
+   scroll frame by mobile GPUs and is the main cause of choppy scrolling, so it is switched off
+   there. Surfaces keep their color; the header gets a near-solid background instead. */
+@media (max-width: 1023px), (pointer: coarse) {
+  [class*="backdrop-blur"],
+  [class*="backdrop-saturate"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .site-header.is-solid {
+    background-color: rgb(255 255 255 / 0.97) !important;
+  }
+}

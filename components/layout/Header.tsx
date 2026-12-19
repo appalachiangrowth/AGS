@@ -57,8 +57,8 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled || mobile ? "border-b border-line/80 bg-white/80 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent bg-transparent"
+        className={`site-header fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          scrolled || mobile ? "is-solid border-b border-line/80 bg-white/80 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent bg-transparent"
         }`}
       >
         <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">

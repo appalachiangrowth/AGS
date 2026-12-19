@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { onStableResize, stableViewport } from "@/lib/stableViewport";
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, Essentials } from "./Essentials";
@@ -40,7 +41,7 @@ function Card({ c, p, i, spot }: { c: (typeof CATEGORIES)[number]; p: MotionValu
     <motion.div style={{ x, y, scale, opacity }} className="absolute left-1/2 top-1/2 h-0 w-0">
       <a
         href={c.href}
-        className="group absolute left-0 top-0 block w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-[18px] border border-white bg-white/95 p-4 shadow-[0_22px_48px_-26px_rgba(26,31,113,.55)] backdrop-blur transition-[box-shadow,border-color] duration-300 hover:border-[#cfdcff] hover:shadow-[0_28px_56px_-24px_rgba(47,91,255,.6)]"
+        className="group absolute left-0 top-0 block w-[250px] will-change-transform -translate-x-1/2 -translate-y-1/2 rounded-[18px] border border-white bg-white/95 p-4 shadow-[0_22px_48px_-26px_rgba(26,31,113,.55)] backdrop-blur transition-[box-shadow,border-color] duration-300 hover:border-[#cfdcff] hover:shadow-[0_28px_56px_-24px_rgba(47,91,255,.6)]"
       >
         <div className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-[linear-gradient(135deg,#eef3ff,#dfe8ff)] text-[#2f5bff] transition-colors duration-300 group-hover:bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] group-hover:text-white">
@@ -65,7 +66,11 @@ function Card({ c, p, i, spot }: { c: (typeof CATEGORIES)[number]; p: MotionValu
 export function Sprawl() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // phones: a light spring evens out jumpy touch-scroll steps so the cards glide
+  const smooth = useSpring(raw, { stiffness: 190, damping: 30, mass: 0.3 });
+  const mobileP = useIsMobile(768);
+  const p = mobileP ? smooth : raw;
   const coreScale = useTransform(p, [0, 0.12, 0.6], [0.7, 1, 0.92]);
   const ring = useTransform(p, [0.1, 0.6], [0, 1]);
   const orbit = useTransform(p, [0, 0.05, 0.14, 0.24], [0.4, 1, 1, 0]); // visible around the core, gone once the cards open
@@ -79,13 +84,12 @@ export function Sprawl() {
   useEffect(() => {
     const calc = () => {
       const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
-      const avail = window.innerHeight - header - 48; // breathing room above and below
+      const avail = stableViewport().h - header - 48; // breathing room above and below
       const w = box.current?.clientWidth ?? window.innerWidth;
       setFit(Math.max(0.3, Math.min(1.25, avail / ST.h, w / ST.w)));
     };
     calc();
-    window.addEventListener("resize", calc);
-    return () => window.removeEventListener("resize", calc);
+    return onStableResize(calc);
   }, [ST.h, ST.w]);
 
   // reduced motion gets the plain card grid instead
