@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Compact "industries we build for" bar.
  * The tiles flow continuously from right to left inside a frosted-glass track (seamless loop),
- * the edges fade out, and whichever tile passes the centre lights up in blue glass with a
+ * the edges fade out, and whichever tile passes the center lights up in blue glass with a
  * small icon lift — like a spotlight moving along a conveyor. Hovering pauses the flow and
  * lights the tile under the pointer instead. Reduced-motion users get a static row.
  */
@@ -30,13 +30,13 @@ export function IndustryBar() {
   const listRef = useRef<HTMLUListElement>(null);
   const inView = useInView(trackRef, { amount: 0.3 });
   const reduce = !!useReducedMotion();
-  const [lit, setLit] = useState(0); // index (in the rendered list) of the tile at the centre
+  const [lit, setLit] = useState(0); // index (in the rendered list) of the tile at the center
   const [hovered, setHovered] = useState<number | null>(null);
 
   // two copies of the list make the loop seamless
   const tiles = reduce ? ITEMS : [...ITEMS, ...ITEMS];
 
-  // spotlight: every frame, find the tile closest to the centre of the track
+  // spotlight: every frame, find the tile closest to the center of the track
   useEffect(() => {
     if (reduce || !inView) return;
     let raf = 0;

@@ -17,7 +17,7 @@ export function Hero() {
 
   return (
     <section className="relative isolate flex min-h-[600px] flex-col overflow-hidden pt-[var(--header-h)] [height:100svh] max-h-[1100px]">
-      {/* Samsung-style soft studio backdrop: pale lavender, gentle colour pools and a fine grain */}
+      {/* Samsung-style soft studio backdrop: pale lavender, gentle color pools and a fine grain */}
       <div aria-hidden className="absolute inset-0 -z-20 bg-[#f2f3fb]" />
       <div
         aria-hidden

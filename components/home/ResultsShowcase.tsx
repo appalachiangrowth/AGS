@@ -35,9 +35,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const STAGE_W = 1360;
 const STAGE_H = 680;
 const FLOOR = 860; // floor plane size in px (before the tilt)
-const C = FLOOR / 2; // floor centre
+const C = FLOOR / 2; // floor center
 const PLAT = 256; // platform size
-const DIST = 296; // platform centre distance from the hub
+const DIST = 296; // platform center distance from the hub
 const P3: CSSProperties = { transformStyle: "preserve-3d" };
 
 type CaseItem = {
@@ -89,7 +89,7 @@ const CASES: CaseItem[] = [
   },
 ];
 
-// platform centres on the floor (floor +x points up-right on screen, +y down-right)
+// platform centers on the floor (floor +x points up-right on screen, +y down-right)
 const PLATFORMS: Record<CaseItem["key"], { x: number; y: number; order: number }> = {
   tabib: { x: C, y: C - DIST, order: 0 },
   auto: { x: C + DIST, y: C, order: 1 },
@@ -597,7 +597,7 @@ function Keyboard() {
 
 const GRILLE = "radial-gradient(circle, rgba(28,32,42,0.45) 0.4px, transparent 0.6px) 0 0 / 1.8px 1.8px";
 
-/** Precision anodized-aluminium laptop whose lid opens smoothly. Faces +y before rotation. */
+/** Precision anodized-aluminum laptop whose lid opens smoothly. Faces +y before rotation. */
 function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number; show: boolean; reduce: boolean; delay: number; children: ReactNode }) {
   const lidH = d * 0.96;
   return (
@@ -605,7 +605,7 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
       {/* two-layer grounded contact + directional cast shadow */}
       <div className="absolute inset-[2px] rounded-[11px] bg-[#0b1020]/45 blur-[2.5px]" style={{ transform: "translateZ(0.4px) translate(1.5px,2px)" }} />
       <div className="absolute -inset-3 rounded-3xl bg-[#18233f]/22 blur-[14px]" style={{ transform: "translateZ(0.2px) translate(10px,12px)" }} />
-      {/* medium-light Space Gray aluminium unibody base */}
+      {/* medium-light Space Gray aluminum unibody base */}
       {Array.from({ length: 6 }).map((_, k) => (
         <div
           key={k}
@@ -622,7 +622,7 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
           animate={show ? { opacity: 1 } : undefined}
           transition={{ duration: 2.6, ease: "easeInOut", delay: reduce ? 0 : delay + 0.6 }}
         />
-        {/* broad specular highlight across the Space Gray aluminium */}
+        {/* broad specular highlight across the Space Gray aluminum */}
         <div className="absolute inset-0 rounded-[9px] bg-[linear-gradient(115deg,rgba(255,255,255,0)_30%,rgba(255,255,255,0.24)_48%,rgba(255,255,255,0)_62%)]" />
         {/* speaker grilles */}
         <div className="absolute left-[3.5%] top-[6.8%] h-[48.5%] w-[4.8%] rounded-[2px] opacity-75" style={{ background: GRILLE }} />
@@ -669,7 +669,7 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
           style={{ ...P3, width: w, height: lidH, transformOrigin: "50% 100%" }}
           initial={reduce ? false : { rotateX: -180 }}
           animate={show ? { rotateX: reduce ? -70 : [-180, -171, -70] } : undefined}
-          // heavy aluminium lid on a stiff friction hinge: a small "crack" as it unlatches,
+          // heavy aluminum lid on a stiff friction hinge: a small "crack" as it unlatches,
           // then a long, slow, even lift that eases to rest — no snap, no paper-page flip
           transition={
             reduce
@@ -681,7 +681,7 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
           {[1, 2, 3, 4].map((k) => (
             <div key={k} className="absolute inset-0 rounded-[8px]" style={{ transform: `translateZ(${-k * 0.7}px)`, background: ["#848b99", "#6e7583", "#5b616e", "#494f5b"][k - 1] }} />
           ))}
-          {/* screen side: Space Gray aluminium chamfer, deep obsidian glass bezel, subtle notch */}
+          {/* screen side: Space Gray aluminum chamfer, deep obsidian glass bezel, subtle notch */}
           <div className="absolute inset-0 rounded-[8px] bg-[linear-gradient(160deg,#959cab,#565c69)] p-[1px] [backface-visibility:hidden] shadow-[0_0_22px_rgba(110,145,220,0.2)]">
             <div className="relative h-full w-full rounded-[7px] bg-[#050608] px-[3.5px] pb-[7px] pt-[4px]">
               <div className="absolute left-1/2 top-[3px] z-10 flex h-[5px] w-[14%] -translate-x-1/2 items-center justify-center rounded-b-[2.5px] bg-[#050608]">
@@ -703,7 +703,7 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
               </div>
             </div>
           </div>
-          {/* brushed Space Gray aluminium lid back */}
+          {/* brushed Space Gray aluminum lid back */}
           <div
             className="absolute inset-0 rounded-[8px] [backface-visibility:hidden] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.24)]"
             style={{ transform: "rotateY(180deg) translateZ(2.8px)", background: "linear-gradient(140deg,#8c93a2,#656c7a 58%,#505663)" }}
@@ -751,7 +751,7 @@ function PhoneBack() {
   );
 }
 
-/** Studio Display / iMac / iPad Pro front: Space Gray aluminium rim, black glass bezel, optional chin. */
+/** Studio Display / iMac / iPad Pro front: Space Gray aluminum rim, black glass bezel, optional chin. */
 function TabletFront({ children, chin = false }: { children: ReactNode; chin?: boolean }) {
   return (
     <div className="absolute inset-0 rounded-[9px] bg-[linear-gradient(160deg,#8d94a3,#545b68)] p-[1.2px] [backface-visibility:hidden]">
@@ -815,13 +815,13 @@ function Standing({
       )}
       {stand && (
         <>
-          {/* sleek chamfered Space Gray aluminium foot */}
+          {/* sleek chamfered Space Gray aluminum foot */}
           <div className="absolute" style={{ ...P3, left: w / 2 - 38, bottom: -16, transform: "translateZ(0px)" }}>
             <Slab w={76} h={34} t={2.5} r={7} side="#525866" top="linear-gradient(160deg,#8b92a1,#606775)">
               <div className="absolute inset-0 rounded-[7px] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]" />
             </Slab>
           </div>
-          {/* slim tapered Space Gray aluminium neck */}
+          {/* slim tapered Space Gray aluminum neck */}
           <div className="absolute" style={{ ...P3, left: w / 2 - 7, bottom: -4, width: 14, height: 0 }}>
             <div
               className="absolute bottom-0 left-0 rounded-[2px] bg-[linear-gradient(90deg,#545b68_0%,#959cab_40%,#6c7382_72%,#484e5a_100%)] shadow-[inset_0_4px_6px_rgba(0,0,0,0.22)]"
@@ -927,7 +927,7 @@ function PlatformDevices({ k, show, reduce, base }: { k: CaseItem["key"]; show: 
 // real photos (Unsplash); each falls back to a drawn pattern if it can't load
 const DOCTOR = "photo-1758691463620-188ca7c1a04f"; // doctor on a video consultation
 const GOLF = "photo-1763042485152-90f540ca8704"; // golfer teeing up a ball
-const RUG = "photo-1761639502675-442d396c516f"; // colourful persian rugs
+const RUG = "photo-1761639502675-442d396c516f"; // colorful persian rugs
 const GOLF_BALL = "photo-1627955433445-d233480dd65d"; // golf ball on grass
 const CAR_SUNSET = "photo-1600112218627-1a108bf83e1a"; // car on the road at sunset
 const RUG_ROOM = "photo-1688584270451-a0e8fe6df4e6"; // living room with a rug

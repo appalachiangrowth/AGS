@@ -43,16 +43,17 @@ export function PortfolioOutro() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, ease, delay: i * 0.06 }}
+                className="min-w-0"
               >
                 <Link
                   href={w.href}
-                  className="group flex h-full items-center gap-4 rounded-[22px] border border-[#e6ebf5] bg-[linear-gradient(180deg,#ffffff,#f8faff)] p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#c9d8ff] hover:shadow-[0_20px_40px_-24px_rgba(47,91,255,.55)]"
+                  className="group flex h-full items-center gap-4 rounded-[22px] max-sm:flex-col max-sm:items-start max-sm:gap-3 max-sm:p-4 border border-[#e6ebf5] bg-[linear-gradient(180deg,#ffffff,#f8faff)] p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#c9d8ff] hover:shadow-[0_20px_40px_-24px_rgba(47,91,255,.55)]"
                 >
                   <span className="transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     <ProductIcon k={w.key} size="lg" />
                   </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-[17px] font-bold tracking-[-0.015em] text-[#0b1033]">{w.name}</span>
+                  <span className="min-w-0 max-w-full">
+                    <span className="block truncate text-[17px] max-sm:text-[15px] font-bold tracking-[-0.015em] text-[#0b1033]">{w.name}</span>
                     <span className="block text-[13px] text-[#6b7490]">{w.note}</span>
                   </span>
                   <ArrowRight className="ml-auto hidden h-4 w-4 shrink-0 text-[#2f5bff] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100 sm:block" />

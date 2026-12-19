@@ -21,7 +21,7 @@ export function PortfolioHero() {
   const reduce = useReducedMotion();
   return (
     <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f3f5ff_0%,#f7f8ff_55%,#ffffff_100%)] pb-16 pt-[calc(var(--header-h)+48px)] lg:pb-24">
-      {/* soft colour + faint grid */}
+      {/* soft color + faint grid */}
       <div aria-hidden className="absolute -left-40 -top-24 -z-10 h-[520px] w-[520px] rounded-full bg-[#6f9bff]/25 blur-[110px]" />
       <div aria-hidden className="absolute -right-24 top-40 -z-10 h-[460px] w-[460px] rounded-full bg-[#86d4fc]/25 blur-[110px]" />
       <div

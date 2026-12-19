@@ -1,5 +1,5 @@
 /**
- * Glossy, colourful 3D-style icons for the growth ecosystem (original SVG art,
+ * Glossy, colorful 3D-style icons for the growth ecosystem (original SVG art,
  * styled after the reference: blue gradients, white highlights, green for growth).
  * Each icon uses useId() so gradient ids stay unique when an icon is rendered twice.
  */

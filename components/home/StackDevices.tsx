@@ -12,8 +12,8 @@ import { LogoMark } from "@/components/ui/Logo";
 export const LAPTOP = { w: 640, screenW: 616, screenH: 385 };
 
 /* ── Realistic MacBook-Pro-style laptop ──────────────────────────────────────
-   Lid: thin aluminium rim, black glass bezel, notch with camera, hinge.
-   Base: an aluminium deck drawn in real 3D (tilted towards the viewer) with a full
+   Lid: thin aluminum rim, black glass bezel, notch with camera, hinge.
+   Base: an aluminum deck drawn in real 3D (tilted toward the viewer) with a full
    keyboard (legends, function row, Touch ID, inverted-T arrows), speaker grilles,
    a large glass trackpad and the front edge with its thumb notch. */
 
@@ -154,7 +154,7 @@ export function Laptop({ children }: { children: ReactNode }) {
 
         {/* ── lid, standing on the hinge and leaning back ── */}
         <div className="absolute left-0 top-0" style={{ ...P3, width: W, height: LID_H, transformOrigin: "50% 100%", transform: "rotateX(16deg)" }}>
-          {/* lid body thickness (aluminium) */}
+          {/* lid body thickness (aluminum) */}
           {Array.from({ length: LID_T }).map((_, k) => (
             <div key={k} className="absolute inset-0 rounded-[20px]" style={{ transform: `translateZ(${-(k + 1)}px)`, background: k === LID_T - 1 ? "#a7acb5" : "#c4c8cf" }} />
           ))}

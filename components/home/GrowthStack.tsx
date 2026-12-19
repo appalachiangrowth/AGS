@@ -35,11 +35,11 @@ function FacebookIcon({ className = "" }: { className?: string; strokeWidth?: nu
 
 /** Stage design size (px). The stage is scaled to fit the screen. */
 const STAGE = { w: 1500, h: 660 };
-/** Device group size and placement (relative to stage centre). */
+/** Device group size and placement (relative to stage center). */
 const DEVICES = { w: 780, h: 470, x: 0, y: -235 };
 const DEVICE_SCALE = 0.85;
 const CARD_W = 340;
-/** Content spans y −395…+235, so shift it down to sit centred in the stage. */
+/** Content spans y −395…+235, so shift it down to sit centered in the stage. */
 const Y_SHIFT = 80;
 
 const FEATURES: Feature[] = [

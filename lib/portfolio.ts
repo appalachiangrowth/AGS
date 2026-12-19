@@ -5,7 +5,7 @@
 
 export type WorkKind = "product" | "client" | "service";
 
-/** Real photos (Unsplash licence) — a drawn gradient shows if one can't load. */
+/** Real photos (Unsplash license) — a drawn gradient shows if one can't load. */
 export const PHOTOS = {
   carSunset: "photo-1600112218627-1a108bf83e1a",
   carWhiteSuv: "photo-1506244856291-8910ea843e81",
@@ -36,6 +36,16 @@ export type WorkItem = {
   metric?: { value: string; label: string };
   size?: "wide" | "normal";
 };
+
+/** Brand logos by work/case id (case ids drop their "case-" prefix). Items without one show no logo chip. */
+export const LOGOS: Record<string, string> = {
+  "dealer-platform": "/brand/ags-automotive-logo.webp",
+  tabibistan: "/clients/tabibistan.webp",
+  peerless: "/clients/peerless-auto-sales.webp",
+  "happy-motors": "/clients/happy-motors.webp",
+  "salem-golf-zone": "/clients/salem-golf-zone.webp",
+};
+export const logoFor = (id: string) => LOGOS[id.replace(/^case-/, "")];
 
 export const WORK: WorkItem[] = [
   {

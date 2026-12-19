@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, Essentials } from "./Essentials";
 import { useIsMobile } from "@/lib/useIsMobile";
 
-/* where each card lands around the AGS core, in px from the centre of the stage */
+/* where each card lands around the AGS core, in px from the center of the stage */
 const SPOTS = [
   { x: -380, y: -150 },
   { x: 0, y: -248 },

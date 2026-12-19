@@ -10,8 +10,8 @@ import { GlowStar } from "@/components/ui/Icons";
 import { AutomotiveMock, RugsMock, SportsMock, TabibistanMock } from "./ProductMockups";
 
 /**
- * AGS colour system for the product cards: a dark "ink" base shared by every card,
- * with each product owning one pair of colours from the hero ribbon palette.
+ * AGS color system for the product cards: a dark "ink" base shared by every card,
+ * with each product owning one pair of colors from the hero ribbon palette.
  * a = primary accent, b = secondary accent (used for the tab gradient, glow and star).
  */
 const theme: Record<ProductKey, { a: string; b: string; base: string; mock: React.ReactNode }> = {
@@ -90,7 +90,7 @@ function StackCard({ i, n, progress, product }: { i: number; n: number; progress
         </div>
 
         <div className="relative overflow-hidden rounded-[28px] text-white shadow-[0_-20px_60px_-20px_rgba(10,10,40,.45)] md:rounded-[34px]" style={{ background: t.base }}>
-          {/* AGS signature: soft two-colour aurora + the hero ribbon's fine diagonal lines */}
+          {/* AGS signature: soft two-color aurora + the hero ribbon's fine diagonal lines */}
           <div aria-hidden className="absolute -right-24 -top-32 h-[520px] w-[620px] rounded-full opacity-55 blur-[90px]" style={{ background: `radial-gradient(closest-side, ${t.a}, transparent)` }} />
           <div aria-hidden className="absolute -bottom-40 right-1/4 h-[420px] w-[520px] rounded-full opacity-40 blur-[100px]" style={{ background: `radial-gradient(closest-side, ${t.b}, transparent)` }} />
           <div aria-hidden className="absolute inset-0 opacity-[.07] [background-image:repeating-linear-gradient(-35deg,#fff_0_1px,transparent_1px_7px)] [mask-image:linear-gradient(100deg,transparent_35%,#000_75%)]" />

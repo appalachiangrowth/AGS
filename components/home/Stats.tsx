@@ -36,10 +36,10 @@ function Ring({ i, value, suffix, label, reduce }: { i: number; value: number; s
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.6 }}
       transition={{ duration: 0.6, ease, delay: 0.15 + i * 0.12 }}
-      className="group relative grid shrink-0 place-items-center transition-transform duration-300 hover:-translate-y-1 max-sm:-m-[6px] max-sm:scale-[.85]"
+      className="group relative grid shrink-0 place-items-center transition-transform duration-300 hover:-translate-y-1 max-sm:-m-[10px] max-sm:scale-[.76]"
       style={{ width: SIZE, height: SIZE }}
     >
-      {/* soft coloured tint inside the ring, breathing */}
+      {/* soft colored tint inside the ring, breathing */}
       <span
         className="sb-breathe absolute rounded-full"
         style={{ inset: STROKE + 4, background: `radial-gradient(circle at 50% 40%, #fff 0%, ${ring.tint} 70%)`, animationDelay: `${-i * 0.8}s` }}
@@ -132,7 +132,7 @@ export function Stats() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-4 gap-x-2 sm:gap-x-6 lg:flex lg:gap-12 xl:gap-16">
+          <div className="grid grid-cols-4 gap-x-4 sm:gap-x-6 lg:flex lg:gap-12 xl:gap-16">
             {stats.map((s, i) => (
               <Ring key={s.label} i={i} value={s.value} suffix={s.suffix} label={s.label} reduce={reduce} />
             ))}

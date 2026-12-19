@@ -4,7 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { Check, TrendingUp } from "lucide-react";
 import { useRef } from "react";
 import { AutoScreen } from "@/components/home/StackDevices";
-import { CASES } from "@/lib/portfolio";
+import { CASES, logoFor } from "@/lib/portfolio";
 import { BrowserFrame, Photo, ScaledScreen } from "./Media";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -73,7 +73,15 @@ function CaseRow({ c, i }: { c: Case; i: number }) {
             {c.kind} · {c.industry}
           </span>
         </div>
-        <h3 className="mt-4 text-[clamp(26px,2.6vw,38px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0b1033]">{c.title}</h3>
+        <div className="mt-4 flex items-center gap-4">
+          {logoFor(c.id) && (
+            <span className="grid h-16 w-[112px] shrink-0 place-items-center rounded-[18px] border border-[#e6ebf5] bg-white p-1.5 shadow-[0_14px_30px_-18px_rgba(26,31,113,.45)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logoFor(c.id)} alt="" aria-hidden className="h-full w-full object-contain" draggable={false} />
+            </span>
+          )}
+          <h3 className="text-[clamp(26px,2.6vw,38px)] font-bold leading-[1.1] tracking-[-0.03em] text-[#0b1033]">{c.title}</h3>
+        </div>
 
         <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a93ab]">The challenge</p>
         <p className="mt-1.5 text-[16px] leading-relaxed text-[#4a5470]">{c.challenge}</p>

@@ -3,7 +3,7 @@
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { WORK, type WorkKind } from "@/lib/portfolio";
+import { WORK, logoFor, type WorkKind } from "@/lib/portfolio";
 import { WorkMedia } from "./Media";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -89,6 +89,7 @@ export function WorkGrid() {
                       <WorkMedia media={w.media} title={w.title} />
                     </div>
                     <span className={`absolute right-4 top-4 rounded-full px-3 py-1 text-[11.5px] font-semibold shadow-sm ${BADGE[w.kind].cls}`}>{BADGE[w.kind].label}</span>
+                    {logoFor(w.id) && <LogoChip src={logoFor(w.id)!} bottom={w.media.type !== "photo"} />}
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
@@ -127,5 +128,15 @@ export function WorkGrid() {
         </motion.ul>
       </div>
     </section>
+  );
+}
+
+/** White glass chip with the brand logo, pinned to the card media. */
+function LogoChip({ src, bottom }: { src: string; bottom?: boolean }) {
+  return (
+    <span className={`absolute left-4 ${bottom ? "bottom-4" : "top-4"} grid h-14 w-[104px] place-items-center rounded-[16px] border border-white bg-white/95 p-1.5 shadow-[0_12px_28px_-14px_rgba(10,16,40,.55)] backdrop-blur`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" aria-hidden className="h-full w-full object-contain" draggable={false} />
+    </span>
   );
 }

@@ -932,7 +932,7 @@ export function FacebookScreen() {
             </div>
             <div className="mt-3 space-y-1.5 text-[11.5px]">
               {[
-                [Shuffle, "Copy and photo order randomised"],
+                [Shuffle, "Copy and photo order randomized"],
                 [Timer, "Cooldown: next post in 14 min"],
                 [Copy, "Duplicate check passed"],
               ].map(([I, t], i) => {

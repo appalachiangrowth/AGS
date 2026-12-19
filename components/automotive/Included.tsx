@@ -17,7 +17,7 @@ const EXTRAS = [
   { Icon: Workflow, title: "AI workflows", text: "Descriptions, follow-ups and posting on autopilot." },
 ];
 
-const STEPS = ["Business details", "Logo & brand colours", "Pick a theme", "Add your first vehicles", "Connect CarGurus & Facebook", "Go live on your domain"];
+const STEPS = ["Business details", "Logo & brand colors", "Pick a theme", "Add your first vehicles", "Connect CarGurus & Facebook", "Go live on your domain"];
 
 function Checklist() {
   const ref = useRef<HTMLDivElement>(null);

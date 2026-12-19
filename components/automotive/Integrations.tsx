@@ -113,7 +113,7 @@ function SyncDiagram() {
           ))}
         </svg>
 
-        {/* vehicles travelling along the lines */}
+        {/* vehicles traveling along the lines */}
         {!reduce &&
           DEST.map((d, di) =>
             [0, 1].map((n) => (

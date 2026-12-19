@@ -14,7 +14,27 @@ const map = {
   golf: { Icon: Flag, bg: "from-[#1F4FD8] to-[#6F9BFF]" },
 } as const;
 
+/** Real brand logos: these keys show their logo on a white tile in place of the icon. */
+const logos: Record<string, { src: string; alt: string }> = {
+  automotive: { src: "/brand/ags-automotive-logo.webp", alt: "AGS Automotive" },
+  tabibistan: { src: "/clients/tabibistan.webp", alt: "Tabibistan" },
+  sports: { src: "/clients/salem-golf-zone.webp", alt: "Salem Golf Zone" },
+  golf: { src: "/clients/salem-golf-zone.webp", alt: "Salem Golf Zone" },
+  peerless: { src: "/clients/peerless-auto-sales.webp", alt: "Peerless Auto Sales" },
+  happy: { src: "/clients/happy-motors.webp", alt: "Happy Motors" },
+};
+
 export function ProductIcon({ k, size = "md" }: { k: string; size?: "md" | "lg" }) {
+  const logo = logos[k];
+  if (logo) {
+    const tile = size === "lg" ? "h-14 w-[92px] rounded-2xl p-1.5" : "h-12 w-[76px] rounded-xl p-1";
+    return (
+      <span className={`grid shrink-0 place-items-center border border-line/80 bg-white shadow-soft ${tile}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo.src} alt="" aria-hidden className="h-full w-full object-contain" draggable={false} />
+      </span>
+    );
+  }
   const entry = map[k as keyof typeof map] ?? map.automotive;
   const { Icon } = entry;
   const box = size === "lg" ? "h-12 w-12 rounded-2xl" : "h-10 w-10 rounded-xl";

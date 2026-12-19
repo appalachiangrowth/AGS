@@ -71,11 +71,11 @@ export const MODULES: Module[] = [
     lead: "Browse ready-made themes like Classic, Apex Drift and Halcyon with a live preview of your own site. Need something custom? Describe it, add a voice note or reference images, and track the request.",
     points: [
       "Theme gallery with a live preview of your website",
-      "Brand colour presets or match your logo",
+      "Brand color presets or match your logo",
       "Add pages and build your own theme",
       "Requests with voice notes, images and status from our team",
     ],
-    chips: ["Live preview", "Brand colours", "Custom requests"],
+    chips: ["Live preview", "Brand colors", "Custom requests"],
     url: "dealer.appalachiangrowthsolutions.com/dealer/design",
     media: clip("clip-design"),
     overlays: [{ src: `${A}/crop-requests.webp`, w: 900, h: 398, pos: "br", width: "40%", label: "My requests" }],
