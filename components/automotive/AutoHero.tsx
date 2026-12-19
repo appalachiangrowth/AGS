@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowRight, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/lib/content";
 import { useRef } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -92,10 +93,10 @@ export function AutoHero() {
 
           <motion.div {...rise(0.38)} className="mt-9 flex flex-wrap items-center gap-3.5">
             <Link
-              href="#contact"
+              href={site.demoSignup}
               className="group inline-flex h-14 items-center gap-3 rounded-full bg-[linear-gradient(100deg,#1f5bff,#2f8bff)] px-8 text-[16px] font-semibold text-white shadow-[0_18px_36px_-14px_rgba(31,91,255,.9)] transition-transform hover:-translate-y-0.5"
             >
-              Book a live demo <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
+              Create your demo account <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
             </Link>
             <button
               type="button"

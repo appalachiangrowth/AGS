@@ -54,9 +54,9 @@ export function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
             <span className="mx-2">·</span>
-            <a href={site.privacyPolicy} className="hover:text-ink">Privacy Policy</a>
+            <Link href={site.privacyPolicy} className="hover:text-ink">Privacy Policy</Link>
             <span className="mx-2">·</span>
-            <a href={site.deleteAccount} className="hover:text-ink">Account Deletion</a>
+            <Link href={site.deleteAccount} className="hover:text-ink">Account Deletion</Link>
             <span className="mx-2">·</span>
             <Link href="#terms" className="hover:text-ink">Terms</Link>
           </p>

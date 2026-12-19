@@ -11,9 +11,11 @@ export const site = {
     "Appalachian Growth Solutions delivers SEO, digital marketing, website development and agentic AI that grow real businesses — from automotive dealerships to healthcare, retail and entertainment.",
   email: "hello@appalachiangrowthsolutions.com", // TODO: confirm public contact email
   dealerLogin: "https://dealer.appalachiangrowthsolutions.com",
-  /** Legal pages live on the dealer portal (dealer-portal/app/privacy-policy and /delete-account). */
-  privacyPolicy: "https://dealer.appalachiangrowthsolutions.com/privacy-policy",
-  deleteAccount: "https://dealer.appalachiangrowthsolutions.com/delete-account",
+  /** Legal pages on this site (app/privacy-policy and app/delete-account). */
+  privacyPolicy: "/privacy-policy",
+  deleteAccount: "/delete-account",
+  /** Self-serve demo account on the dealer portal. */
+  demoSignup: "https://dealer.appalachiangrowthsolutions.com/signup",
 };
 
 export type ProductKey = "automotive" | "tabibistan" | "sports" | "rugs";

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { ArrowRight, Check, Eye, Flame, Globe, Layers, Link2, Megaphone, MessageSquare, Receipt, Server, Store, Workflow } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/lib/content";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -316,10 +317,10 @@ export function WhyAGS() {
               className="mt-8"
             >
               <Link
-                href="#contact"
+                href={site.demoSignup}
                 className="group inline-flex h-12 items-center gap-2 rounded-full bg-[linear-gradient(100deg,#1f5bff,#2f8bff)] px-6 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(31,91,255,.85)] transition-transform hover:-translate-y-0.5"
               >
-                Book a live demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                Create your demo account <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
           </div>
