@@ -222,8 +222,10 @@ export function Integrations() {
       <div aria-hidden className="absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full bg-[#6f9bff]/15 blur-[120px]" />
 
       <div className="container-x relative">
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.08fr] lg:gap-16">
-          <div className="min-w-0">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.08fr] lg:gap-16">
+          {/* on mobile the column dissolves so the order is: heading, diagram, then the included tiles */}
+          <div className="min-w-0 max-lg:contents">
+            <div className="min-w-0 max-lg:order-1">
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -252,8 +254,9 @@ export function Integrations() {
             >
               Publish a car once and it reaches CarGurus and Cars.com through automated SFTP inventory feeds, 300+ more listing platforms, your website instantly, and your Facebook Page and Marketplace through guided publishing. Every listing stays in step with your lot.
             </motion.p>
+            </div>
 
-            <div className="mt-10">
+            <div className="min-w-0 max-lg:order-3 lg:mt-10">
               <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#8a93ab]">Also included</p>
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {INCLUDED.map(({ Icon, label }, i) => (
@@ -276,7 +279,7 @@ export function Integrations() {
             </div>
           </div>
 
-          <div className="min-w-0 max-lg:order-first">
+          <div className="min-w-0 max-lg:order-2">
             <SyncDiagram />
           </div>
         </div>

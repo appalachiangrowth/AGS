@@ -100,7 +100,7 @@ export function ScrollStory() {
                 </AnimatePresence>
               </div>
 
-              <div className="no-scrollbar -mx-1 mt-4 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-10 lg:overflow-visible lg:px-0 lg:pb-0" role="tablist" aria-label="Services">
+              <div className="mt-4 flex flex-wrap gap-2 lg:mt-10 lg:flex-nowrap" role="tablist" aria-label="Services">
                 {storySteps.map((s, i) => (
                   <button
                     key={s.tag}

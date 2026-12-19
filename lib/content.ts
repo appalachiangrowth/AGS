@@ -117,11 +117,11 @@ export const clients = [
 export const nav = {
   products: coreProducts.map((p) => ({ label: p.name, desc: p.short, href: p.key === "automotive" ? "/automotive" : "/portfolio#tabibistan", key: p.key })),
   clients: clients.map((c) => ({ label: c.name, desc: c.short, href: c.href, key: c.key })),
-  services: services.map((s) => ({ label: s.name, desc: s.short, href: `/automotive#${s.key}`, key: s.key })),
+  services: services.map((s) => ({ label: s.name, desc: s.short, href: `/#services`, key: s.key })),
   links: [
     { label: "Portfolio", href: "/portfolio" },
     { label: "Company", href: "/#company" },
-    { label: "Pricing", href: "/automotive#pricing" },
+    { label: "Pricing", href: "#contact" },
   ],
 };
 
@@ -202,7 +202,7 @@ export const footer = {
         { label: "Dealer login", href: site.dealerLogin },
       ],
     },
-    { title: "Services", links: services.map((s) => ({ label: s.name, href: `/automotive#${s.key}` })) },
+    { title: "Services", links: services.map((s) => ({ label: s.name, href: `/#services` })) },
     { title: "Our Clients", links: [...clients.map((c) => ({ label: c.name, href: c.href })), { label: "Full portfolio", href: "/portfolio" }] },
     {
       title: "Company",
