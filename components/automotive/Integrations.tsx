@@ -276,7 +276,7 @@ export function Integrations() {
             </div>
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 max-lg:order-first">
             <SyncDiagram />
           </div>
         </div>

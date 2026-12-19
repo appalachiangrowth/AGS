@@ -60,11 +60,11 @@ const FEATURES: Feature[] = [
 ];
 
 /* phone layout: devices above, cards in two columns below */
-const STAGE_M = { w: 800, h: 1330 };
+const STAGE_M = { w: 800, h: 1630 };
 const DEVICES_M = { ...DEVICES, y: -560 };
 const CARD_W_M = 370;
-const Y_SHIFT_M = -97;
-const FEATURES_M: Feature[] = FEATURES.map((f, i) => ({ ...f, x: i === FEATURES.length - 1 ? 0 : i % 2 ? 195 : -195, y: -30 + Math.floor(i / 2) * 135 }));
+const Y_SHIFT_M = -240;
+const FEATURES_M: Feature[] = FEATURES.map((f, i) => ({ ...f, x: i === FEATURES.length - 1 ? 0 : i % 2 ? 195 : -195, y: -20 + Math.floor(i / 2) * 186 }));
 
 const OUTCOMES: { title: string; Icon: typeof Video }[] = [
   { title: "Smooth Visitor Experience", Icon: MousePointerClick },
@@ -110,10 +110,14 @@ export function GrowthStack() {
   return (
     <section aria-labelledby="stack-title" className="relative overflow-x-clip bg-[linear-gradient(180deg,#ffffff_0%,#f3f6ff_55%,#eef3ff_100%)]">
       {/* ── Desktop scroll scene ── */}
+      {/* phones: heading sits above the pinned scene instead of floating over the devices */}
+      <div className="pt-16 lg:hidden">
+        <Heading id="stack-title-m" />
+      </div>
       <div ref={ref} className="relative h-[260vh] lg:h-[280vh]">
         <div className="sticky top-[var(--header-h)] flex h-[calc(100vh-var(--header-h))] flex-col overflow-hidden">
           {/* headline overlays the top of the stage and fades out as the cards arrive */}
-          <motion.div style={{ opacity: headingOpacity, y: headingY }} className="pointer-events-none absolute inset-x-0 top-0 z-30 pt-5 lg:pt-8">
+          <motion.div style={{ opacity: headingOpacity, y: headingY }} className="pointer-events-none absolute inset-x-0 top-0 z-30 hidden pt-8 lg:block">
             <Heading id="stack-title" />
           </motion.div>
 

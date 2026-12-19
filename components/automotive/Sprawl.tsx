@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, Essentials } from "./Essentials";
 import { useIsMobile } from "@/lib/useIsMobile";
@@ -129,12 +129,12 @@ export function Sprawl() {
 
               <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
                 <motion.div style={{ scale: coreScale }}>
-                  <div className="relative grid h-[170px] w-[170px] place-items-center rounded-[40px] bg-[linear-gradient(140deg,#2f5bff,#5b45f5_55%,#16a2ec)] text-white shadow-[0_40px_80px_-30px_rgba(47,91,255,.9)]">
-                    <span aria-hidden className="absolute inset-0 animate-ping rounded-[40px] bg-[#2f5bff]/20 [animation-duration:3s]" />
+                  <div className="relative grid h-[170px] w-[170px] place-items-center rounded-[40px] border border-white bg-[linear-gradient(160deg,#ffffff,#eef3ff)] shadow-[0_40px_80px_-30px_rgba(47,91,255,.9),0_0_0_6px_rgba(47,91,255,.12)]">
+                    <span aria-hidden className="absolute inset-0 animate-ping rounded-[40px] bg-[#2f5bff]/15 [animation-duration:3s]" />
                     <div className="relative text-center">
-                      <Sparkles className="mx-auto h-8 w-8" />
-                      <p className="mt-2 text-[18px] font-bold tracking-[-0.02em]">AGS Automotive</p>
-                      <p className="text-[12px] text-white/75">One login · live data</p>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/brand/ags-automotive-logo.webp" alt="AGS Automotive" width={900} height={409} className="mx-auto w-[138px]" />
+                      <p className="mt-2 text-[11.5px] font-semibold text-[#2f5bff]">One login · live data</p>
                     </div>
                   </div>
                 </motion.div>

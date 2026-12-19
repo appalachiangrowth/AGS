@@ -23,14 +23,18 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   );
 }
 
-export function Logo({ dark = false }: { dark?: boolean }) {
+/** Appalachian Growth Solutions logo (mountain mark + wordmark), used in the header and footer. */
+export function Logo({ dark = false, className = "h-9 sm:h-10" }: { dark?: boolean; className?: string }) {
   return (
-    <Link href="/" className="group flex items-center gap-2.5" aria-label="Appalachian Growth Solutions — home">
-      <LogoMark className="h-9 w-9 transition-transform duration-500 group-hover:-rotate-6" />
-      <span className="flex flex-col leading-none">
-        <span className={`text-[17px] font-semibold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`}>Appalachian</span>
-        <span className={`mt-0.5 text-[10.5px] font-medium uppercase tracking-[0.2em] ${dark ? "text-white/55" : "text-ink-soft"}`}>Growth Solutions</span>
-      </span>
+    <Link href="/" className="group flex shrink-0 items-center" aria-label="Appalachian Growth Solutions — home">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/appalachian-lockup.webp"
+        alt="Appalachian Growth Solutions"
+        width={1019}
+        height={160}
+        className={`w-auto transition-transform duration-500 group-hover:scale-[1.02] ${dark ? "brightness-0 invert" : ""} ${className}`}
+      />
     </Link>
   );
 }

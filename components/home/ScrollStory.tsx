@@ -80,7 +80,7 @@ export function ScrollStory() {
           <div className="container-x relative grid h-full grid-cols-1 content-center gap-2 lg:grid-cols-[1.15fr_0.85fr] lg:content-normal lg:items-center lg:gap-8">
             {/* Copy */}
             <div className="relative">
-              <div className="min-h-[250px] sm:min-h-[300px] lg:min-h-[380px]">
+              <div className="min-h-[230px] sm:min-h-[290px] lg:min-h-[380px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active}
@@ -119,7 +119,7 @@ export function ScrollStory() {
             </div>
 
             {/* 3D cubes */}
-            <StoryCubes step={active} size={mobile ? 0.55 : 1} className="h-[min(300px,38vh)] w-full lg:h-[min(620px,78vh)]" />
+            <StoryCubes step={active} size={mobile ? 0.5 : 1} className="h-[min(250px,32vh)] w-full max-lg:order-first lg:h-[min(620px,78vh)]" />
           </div>
         </div>
       </div>

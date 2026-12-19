@@ -67,16 +67,9 @@ export function AutoHero() {
 
       <motion.div style={reduce ? undefined : { y: textY, opacity: fade }} className="container-x w-full">
         <div className="max-w-[640px] max-lg:pb-[38vw] lg:max-w-[820px]">
-          <motion.span
-            {...rise(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-white bg-white/80 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2f5bff] shadow-[0_6px_18px_-10px_rgba(47,91,255,.6)] backdrop-blur"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2f5bff]/60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2f5bff]" />
-            </span>
-            AGS Automotive
-          </motion.span>
+          <motion.div {...rise(0)}>
+            <Image src="/brand/ags-automotive-logo.webp" alt="AGS Automotive" width={900} height={409} priority className="h-16 w-auto drop-shadow-[0_10px_24px_rgba(47,91,255,.25)] sm:h-20" />
+          </motion.div>
 
           <h1 id="auto-hero-title" className="mt-6 text-[clamp(42px,4.4vw,80px)] font-bold leading-[0.98] tracking-[-0.045em] text-[#0b1033]">
             <motion.span {...rise(0.08)} className="block lg:whitespace-nowrap">

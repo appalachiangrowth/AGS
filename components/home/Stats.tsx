@@ -36,7 +36,7 @@ function Ring({ i, value, suffix, label, reduce }: { i: number; value: number; s
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.6 }}
       transition={{ duration: 0.6, ease, delay: 0.15 + i * 0.12 }}
-      className="group relative grid shrink-0 place-items-center transition-transform duration-300 hover:-translate-y-1"
+      className="group relative grid shrink-0 place-items-center transition-transform duration-300 hover:-translate-y-1 max-sm:-m-[6px] max-sm:scale-[.85]"
       style={{ width: SIZE, height: SIZE }}
     >
       {/* soft coloured tint inside the ring, breathing */}
@@ -110,7 +110,7 @@ export function Stats() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, ease }}
-          className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-[20px] border border-white bg-[linear-gradient(180deg,#ffffff_0%,#f4f7ff_100%)] px-6 py-3 shadow-[0_22px_48px_-26px_rgba(47,91,255,.5),inset_0_1px_0_rgba(255,255,255,.9)] lg:flex-row lg:justify-between lg:gap-12 lg:px-12"
+          className="relative isolate flex flex-col items-center gap-3 overflow-hidden sm:gap-5 rounded-[20px] border border-white bg-[linear-gradient(180deg,#ffffff_0%,#f4f7ff_100%)] px-3 py-4 sm:px-6 lg:py-3 shadow-[0_22px_48px_-26px_rgba(47,91,255,.5),inset_0_1px_0_rgba(255,255,255,.9)] lg:flex-row lg:justify-between lg:gap-12 lg:px-12"
         >
           {/* light sweep */}
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[24px]">
@@ -132,7 +132,7 @@ export function Stats() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:flex lg:gap-12 xl:gap-16">
+          <div className="grid grid-cols-4 gap-x-2 sm:gap-x-6 lg:flex lg:gap-12 xl:gap-16">
             {stats.map((s, i) => (
               <Ring key={s.label} i={i} value={s.value} suffix={s.suffix} label={s.label} reduce={reduce} />
             ))}

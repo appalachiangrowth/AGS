@@ -63,7 +63,7 @@ export function Header() {
       >
         <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
           <div className="shrink-0">
-            <Logo />
+            <Logo className="h-9 lg:h-8 xl:h-10" />
           </div>
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
@@ -94,7 +94,7 @@ export function Header() {
             <Link href={site.dealerLogin} className="whitespace-nowrap px-3 text-[15px] font-medium text-ink/85 hover:text-ink">
               Log in
             </Link>
-            <Button href="#contact" variant="outline" size="sm" className="hidden h-10 whitespace-nowrap px-5 xl:inline-flex">
+            <Button href="#contact" variant="outline" size="sm" className="h-10 whitespace-nowrap px-5 max-xl:!hidden">
               Contact sales
             </Button>
             <Button href="#contact" arrow size="sm" className="h-10 whitespace-nowrap px-5">

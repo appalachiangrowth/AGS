@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer id="contact" className="border-t border-line bg-mist">
       <div className="container-x pb-10 pt-20">
-        <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
+        <div className="grid min-w-0 grid-cols-1 gap-14 lg:grid-cols-[1.2fr_2fr] [&>*]:min-w-0">
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 leading-relaxed text-ink-soft">{footer.mission}</p>
@@ -32,7 +32,7 @@ export function Footer() {
             </form>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-10 md:grid-cols-4 [&>*]:min-w-0 [overflow-wrap:anywhere]">
             {footer.columns.map((col) => (
               <div key={col.title}>
                 <h3 className="eyebrow text-ink">{col.title}</h3>
