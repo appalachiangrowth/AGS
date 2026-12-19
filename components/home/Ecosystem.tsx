@@ -3,6 +3,7 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { useIsMobile } from "@/lib/useIsMobile";
 import { GrowthIcon, HandshakeIcon, LaptopCodeIcon, MegaphoneIcon, PeopleIcon, RobotIcon, SearchChartIcon } from "./EcoIcons";
 
 /**
@@ -41,15 +42,23 @@ export function Ecosystem() {
 
   // Fit the whole section into one screen: scale the shelves + pills block to the space
   // left under the header, the heading and the padding.
-  const BLOCK_H = ROW * STEPS.length + 20;
+  // Phones use a narrower stage (stacked pills) scaled to the screen width.
+  const mobile = useIsMobile();
+  const R = mobile ? 150 : ROW;
+  const W = mobile ? 720 : 1300;
+  const BLOCK_H = R * STEPS.length + 20;
   const [fit, setFit] = useState(1);
   useEffect(() => {
     const calc = () =>
-      setFit(Math.max(0.66, Math.min(1.18, (window.innerHeight - 72 - 70) / BLOCK_H, (window.innerWidth - 80) / 1300)));
+      setFit(
+        mobile
+          ? Math.min(1, (document.documentElement.clientWidth - 24) / W)
+          : Math.max(0.66, Math.min(1.18, (window.innerHeight - 72 - 70) / BLOCK_H, (window.innerWidth - 80) / 1300)),
+      );
     calc();
     window.addEventListener("resize", calc);
     return () => window.removeEventListener("resize", calc);
-  }, [BLOCK_H]);
+  }, [BLOCK_H, mobile, W]);
 
   // timeline (seconds)
   const plateDelay = (i: number) => (reduce ? 0 : i * 0.12);
@@ -91,13 +100,13 @@ export function Ecosystem() {
     <section aria-label="Growth ecosystem steps" className="relative flex flex-col justify-center overflow-hidden bg-[linear-gradient(180deg,#e3ecff_0%,#eef3ff_35%,#f3f7ff_70%,#eaf1ff_100%)] py-16 lg:min-h-[calc(100vh-var(--header-h))] lg:py-8">
       <Backdrop />
       <div className="container-x relative">
-        {/* ── Desktop: shelves + pills ── */}
-        <div ref={ref} className="relative mx-auto hidden lg:block" style={{ height: BLOCK_H * fit }}>
-          <div className="absolute left-1/2 top-0 w-[1300px] origin-top" style={{ height: BLOCK_H, transform: `translateX(-50%) scale(${fit})` }}>
+        {/* ── Shelves + pills (phones get a narrower stage) ── */}
+        <div ref={ref} className="relative mx-auto" style={{ height: BLOCK_H * fit }}>
+          <div className="absolute left-1/2 top-0 origin-top" style={{ width: W, height: BLOCK_H, transform: `translateX(-50%) scale(${fit})` }}>
           {STEPS.map((s, i) => {
-            const top = i * ROW;
+            const top = i * R;
             return (
-              <div key={s.title} className="absolute inset-x-0" style={{ top, height: ROW, zIndex: 10 + i }}>
+              <div key={s.title} className="absolute inset-x-0" style={{ top, height: R, zIndex: 10 + i }}>
                 {/* shelf (slides in from the left, then floats) */}
                 <motion.div
                   className="absolute left-0 top-1/2 h-0 w-[370px]"
@@ -105,6 +114,7 @@ export function Ecosystem() {
                   animate={show ? { x: 0, opacity: 1 } : undefined}
                   transition={{ type: "spring", stiffness: 70, damping: 16, delay: plateDelay(i) }}
                 >
+                  <div style={mobile ? { transform: "scale(.78)", transformOrigin: "50% 0" } : undefined}>
                   <div className={reduce ? "" : "eco-float"} style={{ animationDelay: `${-i * 0.55}s` }}>
                     <Shelf green={s.green} />
                     <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-[72%]">
@@ -112,46 +122,26 @@ export function Ecosystem() {
                       <s.Icon className={`relative ${i === 0 ? "h-[104px] w-[104px]" : "h-[80px] w-[80px]"} ${s.green ? "drop-shadow-[0_8px_10px_rgba(22,163,74,.35)]" : "drop-shadow-[0_8px_10px_rgba(31,79,224,.35)]"}`} />
                     </div>
                   </div>
+                  </div>
                 </motion.div>
 
                 {/* pill */}
                 <motion.div
-                  className="absolute left-[400px] right-0 top-1/2 -translate-y-1/2"
+                  className={`absolute right-0 top-1/2 -translate-y-1/2 ${mobile ? "left-[300px]" : "left-[400px]"}`}
                   initial={reduce ? false : { opacity: 0, x: 320 }}
                   animate={show ? { opacity: 1, x: 0 } : undefined}
                   transition={{ type: "spring", stiffness: 80, damping: 18, delay: pillDelay(i) }}
                 >
-                  <Pill step={s} delay={pillDelay(i)} show={show} reduce={!!reduce} />
+                  <Pill step={s} delay={pillDelay(i)} show={show} reduce={!!reduce} compact={mobile} />
                 </motion.div>
               </div>
             );
           })}
           {/* floor glow under the stack */}
-          <div aria-hidden className="absolute bottom-[-34px] left-[15px] h-24 w-[340px] rounded-[50%] bg-[radial-gradient(closest-side,rgba(47,91,255,.35),transparent)]" />
+          <div aria-hidden className={`absolute bottom-[-34px] h-24 rounded-[50%] bg-[radial-gradient(closest-side,rgba(47,91,255,.35),transparent)] ${mobile ? "left-[40px] w-[290px]" : "left-[15px] w-[340px]"}`} />
           </div>
         </div>
 
-        {/* ── Mobile / tablet: simple list ── */}
-        <ul className="mx-auto max-w-2xl space-y-3 lg:hidden">
-          {STEPS.map((s, i) => (
-            <motion.li
-              key={s.title}
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`flex items-center gap-4 rounded-3xl border p-4 shadow-[0_14px_30px_-20px_rgba(47,91,255,.5)] ${s.green ? "border-[#9be7b4] bg-[linear-gradient(120deg,#ecfdf3,#d4f7e1)]" : "border-white bg-white/85"}`}
-            >
-              <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${s.green ? "bg-white/70" : "bg-[#eef3ff]"}`}>
-                <s.Icon className="h-10 w-10" />
-              </span>
-              <span>
-                <span className="block text-[17px] font-bold leading-tight text-[#0b1033]">{s.title}</span>
-                <span className="mt-1 block text-[14px] leading-snug text-[#2b3550]">{s.text}</span>
-              </span>
-            </motion.li>
-          ))}
-        </ul>
       </div>
 
       <style>{`
@@ -191,16 +181,16 @@ function Shelf({ green = false }: { green?: boolean }) {
   );
 }
 
-function Pill({ step, delay, show, reduce }: { step: Step; delay: number; show: boolean; reduce: boolean }) {
+function Pill({ step, delay, show, reduce, compact = false }: { step: Step; delay: number; show: boolean; reduce: boolean; compact?: boolean }) {
   const t = (d: number) => ({ duration: 0.45, ease, delay: reduce ? 0 : delay + d });
   return (
     <div
-      className={`flex items-center gap-6 rounded-full border px-8 py-3 shadow-[0_18px_40px_-22px_rgba(47,91,255,.55)] backdrop-blur ${
+      className={`flex border ${compact ? "flex-col items-start gap-1.5 rounded-[30px] px-7 py-4" : "items-center gap-6 rounded-full px-8 py-3"} shadow-[0_18px_40px_-22px_rgba(47,91,255,.55)] backdrop-blur ${
         step.green ? "border-[#8fe0ad] bg-[linear-gradient(120deg,#effdf5,#d2f6df)] shadow-[0_18px_40px_-20px_rgba(34,197,94,.55)]" : "border-white bg-white/85"
       }`}
     >
       <motion.span
-        className="w-[235px] shrink-0 text-[19px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0b1033]"
+        className={`shrink-0 font-bold leading-[1.15] tracking-[-0.02em] text-[#0b1033] ${compact ? "text-[24px]" : "w-[235px] text-[19px]"}`}
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={show ? { opacity: 1, y: 0 } : undefined}
         transition={t(0.15)}
@@ -209,13 +199,13 @@ function Pill({ step, delay, show, reduce }: { step: Step; delay: number; show: 
       </motion.span>
       <motion.span
         aria-hidden
-        className="h-10 w-px shrink-0 bg-[#0b1033]/25"
+        className={`h-10 w-px shrink-0 bg-[#0b1033]/25 ${compact ? "hidden" : ""}`}
         initial={reduce ? false : { scaleY: 0 }}
         animate={show ? { scaleY: 1 } : undefined}
         transition={t(0.25)}
       />
       <motion.span
-        className="text-[15.5px] leading-[1.4] text-[#1d2640]"
+        className={`leading-[1.4] text-[#1d2640] ${compact ? "text-[18px]" : "text-[15.5px]"}`}
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={show ? { opacity: 1, y: 0 } : undefined}
         transition={t(0.35)}

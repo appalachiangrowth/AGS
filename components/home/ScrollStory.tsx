@@ -6,19 +6,21 @@ import { storySteps } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { Bot, Monitor, Search, TrendingUp } from "lucide-react";
 import { StoryCubes } from "./StoryCubes";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 /**
  * Pinned services section (4 services), shown right after the hero.
  * Desktop: the section is 400vh tall; its inner panel is `position: sticky`, so it stays on
  * screen while scroll progress (0 → 1) picks the active step. The copy swaps and the 3D cubes
  * glide into that step's formation. The pills jump straight to a step.
- * Mobile: a simple stacked list, each card with its own small cube formation.
+ * Mobile: the same pinned scroll scene, stacked — copy on top, cubes underneath.
  */
 export function ScrollStory() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [active, setActive] = useState(0);
   const n = storySteps.length;
+  const mobile = useIsMobile();
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     setActive(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999))));
@@ -59,15 +61,26 @@ export function ScrollStory() {
         </div>
       </div>
 
-      {/* ── Desktop pinned version ── */}
-      <div ref={ref} className="relative hidden h-[400vh] lg:block">
+      {/* ── Mobile / tablet intro ── */}
+      <div className="container-x pb-6 pt-20 lg:hidden">
+        <Reveal>
+          <h2 className="text-[clamp(32px,8vw,52px)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0b1033]">
+            We don&apos;t just build websites. <span className="text-[#1f6bff]">We build your business.</span>
+          </h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-[#2b3550]">{INTRO}</p>
+          <IntroChips className="mt-5" />
+        </Reveal>
+      </div>
+
+      {/* ── Pinned scroll scene (every screen size) ── */}
+      <div ref={ref} className="relative h-[400vh]">
         <div className="sticky top-[var(--header-h)] h-[calc(100vh-var(--header-h))] overflow-hidden">
           <WaveBackdrop />
 
-          <div className="container-x relative grid h-full grid-cols-[1.15fr_0.85fr] items-center gap-8">
+          <div className="container-x relative grid h-full grid-cols-1 content-center gap-2 lg:grid-cols-[1.15fr_0.85fr] lg:content-normal lg:items-center lg:gap-8">
             {/* Copy */}
             <div className="relative">
-              <div className="min-h-[380px]">
+              <div className="min-h-[250px] sm:min-h-[300px] lg:min-h-[380px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active}
@@ -76,18 +89,18 @@ export function ScrollStory() {
                     exit={{ opacity: 0, y: -24 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <p className="text-[15px] font-bold uppercase tracking-[0.12em] text-brand">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-brand sm:text-[15px]">
                       {storySteps[active].kicker}
                     </p>
-                    <h3 className="mt-6 max-w-[15ch] text-[clamp(40px,3.9vw,64px)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0b1033]">
+                    <h3 className="mt-3 max-w-[15ch] text-[clamp(28px,7vw,44px)] lg:mt-6 lg:text-[clamp(40px,3.9vw,64px)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0b1033]">
                       {storySteps[active].title}
                     </h3>
-                    <p className="mt-7 max-w-[34ch] text-[clamp(17px,1.35vw,21px)] leading-[1.6] text-ink-soft">{storySteps[active].body}</p>
+                    <p className="mt-3 max-w-[34ch] text-[15px] leading-[1.55] text-ink-soft sm:text-[17px] lg:mt-7 lg:text-[clamp(17px,1.35vw,21px)] lg:leading-[1.6]">{storySteps[active].body}</p>
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              <div className="mt-10 flex flex-nowrap gap-2" role="tablist" aria-label="Services">
+              <div className="no-scrollbar -mx-1 mt-4 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-10 lg:overflow-visible lg:px-0 lg:pb-0" role="tablist" aria-label="Services">
                 {storySteps.map((s, i) => (
                   <button
                     key={s.tag}
@@ -95,7 +108,7 @@ export function ScrollStory() {
                     role="tab"
                     aria-selected={i === active}
                     onClick={() => goTo(i)}
-                    className={`whitespace-nowrap rounded-full px-4 py-2.5 text-[14px] font-semibold transition-all duration-500 2xl:px-5 2xl:text-[15px] ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold lg:px-4 lg:py-2.5 lg:text-[14px] transition-all duration-500 2xl:px-5 2xl:text-[15px] ${
                       i === active ? "bg-brand text-white shadow-[0_10px_24px_-10px_rgba(91,76,255,.8)]" : "bg-[#e8ebf8] text-[#0b1033] hover:bg-[#dde2f6]"
                     }`}
                   >
@@ -106,35 +119,11 @@ export function ScrollStory() {
             </div>
 
             {/* 3D cubes */}
-            <StoryCubes step={active} className="h-[min(620px,78vh)] w-full" />
+            <StoryCubes step={active} size={mobile ? 0.55 : 1} className="h-[min(300px,38vh)] w-full lg:h-[min(620px,78vh)]" />
           </div>
         </div>
       </div>
 
-      {/* ── Mobile / tablet version ── */}
-      <div className="container-x space-y-6 py-24 lg:hidden">
-        <Reveal>
-          <h3 className="text-[clamp(34px,8vw,52px)] font-bold leading-[1.05] tracking-[-0.035em] text-[#0b1033]">
-            We don&apos;t just build websites. <span className="text-[#1f6bff]">We build your business.</span>
-          </h3>
-          <p className="mt-4 text-[17px] leading-relaxed text-[#2b3550]">{INTRO}</p>
-          <IntroChips className="mt-5" />
-        </Reveal>
-        {storySteps.map((s, i) => (
-          <Reveal key={s.tag} delay={i * 0.05}>
-            <article className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
-              <div className="relative h-56 overflow-hidden bg-[linear-gradient(135deg,#f4f6ff,#dfe7ff_60%,#c9d6ff)]">
-                <StoryCubes step={i} size={0.5} className="h-full w-full" />
-              </div>
-              <div className="p-6">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-brand">{s.kicker}</p>
-                <h4 className="mt-3 text-2xl font-bold tracking-[-0.02em] text-[#0b1033]">{s.title}</h4>
-                <p className="mt-3 leading-relaxed text-ink-soft">{s.body}</p>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
     </section>
   );
 }

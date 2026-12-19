@@ -11,6 +11,9 @@ export const site = {
     "Appalachian Growth Solutions delivers SEO, digital marketing, website development and agentic AI that grow real businesses — from automotive dealerships to healthcare, retail and entertainment.",
   email: "hello@appalachiangrowthsolutions.com", // TODO: confirm public contact email
   dealerLogin: "https://dealer.appalachiangrowthsolutions.com",
+  /** Legal pages live on the dealer portal (dealer-portal/app/privacy-policy and /delete-account). */
+  privacyPolicy: "https://dealer.appalachiangrowthsolutions.com/privacy-policy",
+  deleteAccount: "https://dealer.appalachiangrowthsolutions.com/delete-account",
 };
 
 export type ProductKey = "automotive" | "tabibistan" | "sports" | "rugs";
@@ -32,7 +35,7 @@ export const products: {
     eyebrow: "Dealerships run on one connected platform",
     headline: "The operating system for modern dealerships",
     body: "Dealer websites, a full dealer portal, inventory management, CarGurus feeds, Facebook Marketplace posting and a mobile dealer app — all on one multi-tenant platform.",
-    href: "#automotive",
+    href: "/automotive",
     points: ["Dealer portal & mobile app", "CarGurus feed", "Marketplace posting"],
   },
   {
@@ -42,7 +45,7 @@ export const products: {
     eyebrow: "Healthcare, delivered digitally",
     headline: "Care, consults and prescriptions in a single app",
     body: "A full-stack healthcare e-commerce and telehealth platform: online pharmacy ordering, doctor consultations, WhatsApp OTP sign-in and automated prescription fulfillment.",
-    href: "#tabibistan",
+    href: "/automotive#tabibistan",
     points: ["Online pharmacy", "Doctor consultations", "WhatsApp OTP login"],
   },
   {
@@ -52,7 +55,7 @@ export const products: {
     eyebrow: "Play all year, book in seconds",
     headline: "Indoor golf and sports, engineered for fun",
     body: "Simulator bays, leagues and events with real-time availability, online booking and memberships — a premium venue experience from the first tap to the final swing.",
-    href: "#indoor-sports",
+    href: "/automotive#indoor-sports",
     points: ["Simulator bays", "Live booking", "Leagues & events"],
   },
   {
@@ -62,7 +65,7 @@ export const products: {
     eyebrow: "Commerce we build and operate ourselves",
     headline: "Handpicked rugs, sold beautifully online",
     body: "A rugs brand designed, built and grown in-house — fast storefront, rich product pages and SEO that brings buyers in. Proof of everything we sell to clients.",
-    href: "#rugs",
+    href: "/automotive#rugs",
     points: ["Custom storefront", "Product SEO", "Conversion-tuned checkout"],
   },
 ];
@@ -98,13 +101,25 @@ export const services = [
   },
 ];
 
+/** The two platforms AGS builds and runs itself (shown under "Products" in the header). */
+export const coreProducts = products.filter((p) => p.key === "automotive" || p.key === "tabibistan");
+
+/** Client work (shown under "Our Clients" in the header and on /portfolio). */
+export const clients = [
+  { key: "peerless", name: "Peerless Auto Sales", short: "Dealer website, inventory and admin dashboard.", industry: "Automotive", href: "/portfolio#peerless" },
+  { key: "happy", name: "Happy Motors", short: "Dealer website and Google Business Profile growth.", industry: "Automotive", href: "/portfolio#happy-motors" },
+  { key: "golf", name: "Salem Golf Zone", short: "Indoor golf simulator booking website.", industry: "Sports & recreation", href: "/portfolio#salem-golf-zone" },
+  { key: "rugs", name: "AGS Rugs", short: "E-commerce rug catalog with local SEO.", industry: "Retail & e-commerce", href: "/portfolio#ags-rugs" },
+];
+
 export const nav = {
-  products: products.map((p) => ({ label: p.name, desc: p.short, href: p.href, key: p.key })),
-  services: services.map((s) => ({ label: s.name, desc: s.short, href: `#${s.key}`, key: s.key })),
+  products: coreProducts.map((p) => ({ label: p.name, desc: p.short, href: p.key === "automotive" ? "/automotive" : "/portfolio#tabibistan", key: p.key })),
+  clients: clients.map((c) => ({ label: c.name, desc: c.short, href: c.href, key: c.key })),
+  services: services.map((s) => ({ label: s.name, desc: s.short, href: `/automotive#${s.key}`, key: s.key })),
   links: [
-    { label: "Work", href: "#work" },
-    { label: "Company", href: "#company" },
-    { label: "Pricing", href: "#pricing" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Company", href: "/#company" },
+    { label: "Pricing", href: "/automotive#pricing" },
   ],
 };
 
@@ -177,24 +192,23 @@ export const testimonials = [
 export const footer = {
   mission: "Software, websites and SEO that help real businesses grow — built in the spirit of the Appalachian ridge: steady, strong and always climbing.",
   columns: [
-    { title: "Products", links: products.map((p) => ({ label: p.name, href: p.href })) },
-    { title: "Services", links: services.map((s) => ({ label: s.name, href: `#${s.key}` })) },
+    {
+      title: "Products",
+      links: [
+        { label: "AGS Automotive", href: "/automotive" },
+        { label: "Tabibistan", href: "/portfolio#tabibistan" },
+        { label: "Dealer login", href: site.dealerLogin },
+      ],
+    },
+    { title: "Services", links: services.map((s) => ({ label: s.name, href: `/automotive#${s.key}` })) },
+    { title: "Our Clients", links: [...clients.map((c) => ({ label: c.name, href: c.href })), { label: "Full portfolio", href: "/portfolio" }] },
     {
       title: "Company",
       links: [
-        { label: "About", href: "#company" },
+        { label: "About", href: "/#company" },
+        { label: "Portfolio", href: "/portfolio" },
         { label: "Careers", href: "#careers" },
         { label: "Contact", href: "#contact" },
-        { label: "Blog", href: "#blog" },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { label: "Case studies", href: "#work" },
-        { label: "Help center", href: "#help" },
-        { label: "Dealer login", href: site.dealerLogin },
-        { label: "Platform status", href: "#status" },
       ],
     },
   ],

@@ -7,7 +7,7 @@ import { ProductIcon } from "./ProductIcon";
 
 type Item = { label: string; desc: string; href: string; key: string };
 
-export function MegaMenu({ open, items, title, footer, id }: { open: boolean; items: Item[]; title: string; footer: string; id: string }) {
+export function MegaMenu({ open, items, title, footer, id, footerLink = { label: "Talk to us →", href: "#contact" } }: { open: boolean; items: Item[]; title: string; footer: string; id: string; footerLink?: { label: string; href: string } }) {
   return (
     <AnimatePresence>
       {open && (
@@ -23,7 +23,7 @@ export function MegaMenu({ open, items, title, footer, id }: { open: boolean; it
         >
           <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-lift">
             <p className="eyebrow px-6 pt-5 text-ink-soft">{title}</p>
-            <div className={`grid gap-1 p-3 ${items.length > 3 ? "grid-cols-2" : "grid-cols-1"}`}>
+            <div className={`grid gap-1 p-3 ${items.length > 2 ? "grid-cols-2" : "grid-cols-1"}`}>
               {items.map((it) => (
                 <Link
                   key={it.key}
@@ -44,8 +44,8 @@ export function MegaMenu({ open, items, title, footer, id }: { open: boolean; it
             </div>
             <div className="flex items-center justify-between border-t border-line bg-mist px-6 py-3.5 text-sm">
               <span className="text-ink-soft">{footer}</span>
-              <Link href="#contact" className="font-medium text-brand hover:underline">
-                Talk to us →
+              <Link href={footerLink.href} className="font-medium text-brand hover:underline">
+                {footerLink.label}
               </Link>
             </div>
           </div>

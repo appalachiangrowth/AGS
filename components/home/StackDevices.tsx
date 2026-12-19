@@ -3,7 +3,7 @@
  * AGS Automotive dealer-platform UI shown on them. Pure HTML/CSS/SVG,
  * so text stays crisp at every size. All numbers are illustrative demo data.
  */
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { BarChart3, Bell, Car, Globe, LayoutDashboard, LayoutGrid, Megaphone, Search, Settings, Users } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 
@@ -11,22 +11,166 @@ import { LogoMark } from "@/components/ui/Logo";
 
 export const LAPTOP = { w: 640, screenW: 616, screenH: 385 };
 
-export function Laptop({ children }: { children: ReactNode }) {
+/* ── Realistic MacBook-Pro-style laptop ──────────────────────────────────────
+   Lid: thin aluminium rim, black glass bezel, notch with camera, hinge.
+   Base: an aluminium deck drawn in real 3D (tilted towards the viewer) with a full
+   keyboard (legends, function row, Touch ID, inverted-T arrows), speaker grilles,
+   a large glass trackpad and the front edge with its thumb notch. */
+
+const KEY = "relative flex items-center justify-center rounded-[3px] bg-[linear-gradient(180deg,#2a2c31,#17181c)] text-[6.5px] font-medium leading-none text-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_1px_1.5px_rgba(0,0,0,.7)]";
+
+function K({ u = 1, children, className = "" }: { u?: number; children?: ReactNode; className?: string }) {
   return (
-    <div className="relative" style={{ width: LAPTOP.w }}>
-      {/* lid */}
-      <div className="relative rounded-[20px] bg-gradient-to-b from-[#2a2d35] to-[#121419] p-[12px] shadow-[0_40px_80px_-30px_rgba(16,24,72,.55),0_0_0_1px_rgba(255,255,255,.06)_inset]">
-        <span className="absolute left-1/2 top-[4px] h-[4px] w-[4px] -translate-x-1/2 rounded-full bg-[#3a3f4a] ring-1 ring-[#555b68]" />
-        <div className="relative overflow-hidden rounded-[8px] bg-white" style={{ width: LAPTOP.screenW, height: LAPTOP.screenH }}>
-          {children}
-          {/* glass reflection */}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,.18)_0%,transparent_28%)]" />
-        </div>
+    <span className={`${KEY} ${className}`} style={{ flex: `${u} ${u} 0` }}>
+      {children}
+    </span>
+  );
+}
+
+function MacKeyboard() {
+  const fn = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"];
+  const num = ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="];
+  const q = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"];
+  const a = ["A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'"];
+  const z = ["Z", "X", "C", "V", "B", "N", "M", ",", ".", "/"];
+  const row = "flex gap-[3px]";
+  return (
+    <div className="flex h-full flex-col gap-[3px] rounded-[6px] bg-[#0b0c0f] p-[4px] shadow-[inset_0_1px_3px_rgba(0,0,0,.9),0_1px_0_rgba(255,255,255,.7)]">
+      <div className={`${row} h-[9%]`}>
+        <K u={1.5}>esc</K>
+        {fn.map((f) => (
+          <K key={f}>{f}</K>
+        ))}
+        {/* Touch ID */}
+        <K className="!bg-[radial-gradient(circle_at_50%_40%,#2b2e35,#111216)]">
+          <span className="h-[70%] w-[70%] rounded-full border border-white/10" />
+        </K>
       </div>
-      {/* hinge + base */}
-      <div className="relative mx-auto h-[10px] w-[96%] bg-gradient-to-b from-[#9aa2b4] to-[#c9cfdb]" />
-      <div className="relative -mx-[44px] h-[16px] rounded-b-[18px] bg-gradient-to-b from-[#dfe3eb] via-[#c4cad6] to-[#9aa2b2] shadow-[0_18px_30px_-12px_rgba(16,24,72,.45)]">
-        <span className="absolute left-1/2 top-0 h-[6px] w-[110px] -translate-x-1/2 rounded-b-[8px] bg-[#aab1c0]" />
+      <div className={`${row} flex-1`}>
+        {num.map((k) => (
+          <K key={k}>{k}</K>
+        ))}
+        <K u={1.5}>delete</K>
+      </div>
+      <div className={`${row} flex-1`}>
+        <K u={1.5}>tab</K>
+        {q.map((k) => (
+          <K key={k}>{k}</K>
+        ))}
+      </div>
+      <div className={`${row} flex-1`}>
+        <K u={1.8}>caps</K>
+        {a.map((k) => (
+          <K key={k}>{k}</K>
+        ))}
+        <K u={1.7}>return</K>
+      </div>
+      <div className={`${row} flex-1`}>
+        <K u={2.3}>shift</K>
+        {z.map((k) => (
+          <K key={k}>{k}</K>
+        ))}
+        <K u={2.2}>shift</K>
+      </div>
+      <div className={`${row} flex-1`}>
+        <K>fn</K>
+        <K>ctrl</K>
+        <K>opt</K>
+        <K u={1.3}>cmd</K>
+        <K u={5.2} />
+        <K u={1.3}>cmd</K>
+        <K>opt</K>
+        {/* inverted-T arrows */}
+        <span className="flex flex-col gap-[2px]" style={{ flex: "3 3 0" }}>
+          <span className="flex flex-1 gap-[2px]">
+            <span className="flex-1" />
+            <K>▲</K>
+            <span className="flex-1" />
+          </span>
+          <span className="flex flex-1 gap-[2px]">
+            <K>◀</K>
+            <K>▼</K>
+            <K>▶</K>
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const GRILLE_DOTS = "radial-gradient(circle,#7d828c 0.9px,transparent 1.1px) 0 0 / 4px 4px";
+
+/**
+ * The whole laptop lives in ONE 3D scene, so lid and base share the same perspective:
+ * the base lies flat on the table (with real thickness: front edge, sides, underside),
+ * the lid stands on the hinge leaning back ~12°, and the scene is turned and viewed
+ * slightly from above. Shadows fall on the table under the base.
+ */
+const LID_H = LAPTOP.screenH + 27; // screen + bezels
+const BASE_D = 390; // depth of the base (hinge → front edge)
+const BASE_T = 11; // base thickness
+const LID_T = 5; // lid thickness
+
+export function Laptop({ children }: { children: ReactNode }) {
+  const W = LAPTOP.w;
+  const P3 = { transformStyle: "preserve-3d" as const };
+  return (
+    <div className="relative" style={{ width: W, height: LID_H + 120, perspective: 2600, perspectiveOrigin: "50% 15%" }}>
+      <div className="absolute left-0 top-0" style={{ ...P3, width: W, height: LID_H, transformOrigin: "50% 100%", transform: "rotateX(-13deg) rotateY(-23deg)" }}>
+        {/* ── base, lying on the table ── */}
+        <div
+          className="absolute left-0"
+          style={{ ...P3, top: LID_H, width: W, height: BASE_D, transformOrigin: "50% 0", transform: "rotateX(90deg)" }}
+        >
+          {/* table shadow */}
+          <div className="absolute -inset-6 rounded-[40px] bg-[rgba(16,24,72,.38)] blur-[22px]" style={{ transform: `translateZ(${-BASE_T - 1}px) translateY(10px)` }} />
+          {/* underside */}
+          <div className="absolute inset-0 rounded-[18px] bg-[#8a9099]" style={{ transform: `translateZ(${-BASE_T}px)` }} />
+          {/* front edge */}
+          <div
+            className="absolute left-[18px] right-[18px] top-full rounded-b-[6px] bg-[linear-gradient(180deg,#d2d5db,#9ba0a9)]"
+            style={{ height: BASE_T, transformOrigin: "50% 0", transform: "rotateX(-90deg)" }}
+          >
+            <span className="absolute left-1/2 top-0 h-[4px] w-[110px] -translate-x-1/2 rounded-b-[6px] bg-[#8c919a]" />
+          </div>
+          {/* left & right sides */}
+          <div className="absolute left-0 top-[18px] bottom-[18px] bg-[linear-gradient(90deg,#b8bcc4,#9fa4ad)]" style={{ width: BASE_T, transformOrigin: "0 50%", transform: "rotateY(90deg)" }}>
+            <span className="absolute left-[3px] top-[20%] h-[18px] w-[4px] rounded-[2px] bg-[#2a2d33]" />
+            <span className="absolute left-[3px] top-[30%] h-[18px] w-[4px] rounded-[2px] bg-[#2a2d33]" />
+          </div>
+          <div className="absolute right-0 top-[18px] bottom-[18px] bg-[linear-gradient(90deg,#9fa4ad,#c3c7ce)]" style={{ width: BASE_T, transformOrigin: "100% 50%", transform: "rotateY(-90deg)" }} />
+          {/* deck surface */}
+          <div className="absolute inset-0 overflow-hidden rounded-[18px] bg-[linear-gradient(180deg,#d9dce1_0%,#e8eaee_35%,#dfe2e6_75%,#d0d3d9_100%)] shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.85),inset_0_-2px_3px_rgba(0,0,0,.12)]">
+            <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,.55)_48%,transparent_64%)]" />
+            <div className="absolute inset-x-0 top-0 h-[12%] bg-[linear-gradient(180deg,rgba(10,12,18,.25),transparent)]" />
+            <div className="absolute left-[2.5%] top-[5%] h-[46%] w-[8%] rounded-[5px]" style={{ background: GRILLE_DOTS }} />
+            <div className="absolute right-[2.5%] top-[5%] h-[46%] w-[8%] rounded-[5px]" style={{ background: GRILLE_DOTS }} />
+            <div className="absolute left-[12%] right-[12%] top-[4%] h-[47%]">
+              <MacKeyboard />
+            </div>
+            <div className="absolute left-1/2 top-[56%] h-[38%] w-[46%] -translate-x-1/2 rounded-[14px] bg-[linear-gradient(170deg,#eceef1,#d6d9de)] shadow-[inset_0_0_0_1px_rgba(90,96,108,.25),inset_0_1.5px_0_rgba(255,255,255,.9)]" />
+          </div>
+        </div>
+
+        {/* ── lid, standing on the hinge and leaning back ── */}
+        <div className="absolute left-0 top-0" style={{ ...P3, width: W, height: LID_H, transformOrigin: "50% 100%", transform: "rotateX(16deg)" }}>
+          {/* lid body thickness (aluminium) */}
+          {Array.from({ length: LID_T }).map((_, k) => (
+            <div key={k} className="absolute inset-0 rounded-[20px]" style={{ transform: `translateZ(${-(k + 1)}px)`, background: k === LID_T - 1 ? "#a7acb5" : "#c4c8cf" }} />
+          ))}
+          {/* hinge */}
+          <div className="absolute bottom-[-4px] left-[7%] right-[7%] h-[8px] rounded-b-[5px] bg-[linear-gradient(180deg,#2a2c31,#55585f)]" style={{ transform: "translateZ(-3px)" }} />
+          {/* front: rim → bezel → screen */}
+          <div className="absolute inset-0 rounded-[20px] bg-[linear-gradient(160deg,#eceef1,#b9bec7_55%,#9aa0aa)] p-[2px]">
+            <div className="relative h-full w-full rounded-[18px] bg-[#07080a] px-[11px] pb-[13px] pt-[12px]">
+              <span className="absolute left-1/2 top-[4px] h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#4a5a7a,#0d1220_70%)] ring-1 ring-[#1c2230]" />
+              <div className="relative h-full w-full overflow-hidden rounded-[6px] bg-white">
+                {children}
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,.18)_0%,transparent_32%)]" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -220,24 +364,40 @@ const vehicles = [
   { alt: "White crew cab pickup truck parked in daylight", id: "photo-1621786805936-65e5e163c1e9", type: "suv" as const, paint: ["#f6f8fb", "#c3cad6"] },
   { alt: "White sedan under green trees", id: "photo-1560267806-265372a71e48", type: "sedan" as const, paint: ["#f6f8fb", "#c3cad6"] },
 ];
+/**
+ * Photos shown in the laptop's Inventory panel (addresses supplied by AGS).
+ * The two cdn-website.com images are cut-outs with a transparent background,
+ * so they're shown whole ("contain") on the panel's light backdrop.
+ */
+const laptopVehicles = [
+  { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0OvGD_qFd3Wq0I0OuxvqBgqRmCzZN-Q_mMjy3iRy2EIPNK8QPTOnIScCT&s=10", alt: "Vehicle in stock", type: "suv" as const, paint: ["#f6f8fb", "#b9c2d2"], fit: "cover" as const },
+  { src: "https://irp.cdn-website.com/c3b13407/dms3rep/multi/opt/freigestellt-porsche-rot-640w.png", alt: "Red Porsche", type: "sedan" as const, paint: ["#f6f8fb", "#c3cad6"], fit: "contain" as const },
+  { src: "https://irp.cdn-website.com/c3b13407/dms3rep/multi/opt/hyundai-schatten-v2-640w.png", alt: "Hyundai SUV", type: "suv" as const, paint: ["#f6f8fb", "#c3cad6"], fit: "contain" as const },
+];
 const featured = { alt: "White SUV driving on a dirt road through autumn forest", img: u("photo-1646728502468-06d9c7b3c2c2", 900) };
 
-/** Real photo with a drawn-car fallback underneath (shown if the photo can't load). */
-function VehiclePhoto({ src, alt, type, paint, className = "" }: { src: string; alt: string; type: "suv" | "sedan"; paint: string[]; className?: string }) {
+/** Real photo with a drawn car shown only while it loads or if it can't load. */
+function VehiclePhoto({ src, alt, type, paint, fit = "cover", className = "" }: { src: string; alt: string; type: "suv" | "sedan"; paint: string[]; fit?: "cover" | "contain"; className?: string }) {
+  const [state, setState] = useState<"loading" | "ok" | "error">("loading");
   return (
-    <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-b from-[#eef2f9] to-[#dfe5f0] ${className}`}>
-      <CarArt type={type} paint={paint} className="w-[86%]" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
-        onError={(e) => {
-          e.currentTarget.style.display = "none";
-        }}
-      />
+    <div className={`relative grid place-items-center overflow-hidden ${fit === "contain" ? "bg-white ring-1 ring-inset ring-[#e8ecf4]" : "bg-gradient-to-b from-[#eef2f9] to-[#dfe5f0]"} ${className}`}>
+      {state !== "ok" && <CarArt type={type} paint={paint} className="w-[86%]" />}
+      {state !== "error" && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          ref={(el) => {
+            // the image may finish loading before React attaches onLoad (cached / SSR)
+            if (el && el.complete && state === "loading") setState(el.naturalWidth ? "ok" : "error");
+          }}
+          src={src}
+          alt={alt}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className={`absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain p-1" : "object-cover object-[50%_38%]"} ${state === "ok" ? "" : "opacity-0"}`}
+          onLoad={() => setState("ok")}
+          onError={() => setState("error")}
+        />
+      )}
     </div>
   );
 }
@@ -280,8 +440,8 @@ export function AutoScreen() {
       </Panel>
       <Panel title="Inventory" right={<span className="text-[8px] font-semibold" style={{ color: AUTO_ACCENT }}>View All ›</span>}>
         <div className="grid grid-cols-3 gap-2">
-          {vehicles.map((v) => (
-            <VehiclePhoto key={v.id} src={u(v.id)} alt={v.alt} type={v.type} paint={v.paint} className="h-[92px] rounded-md" />
+          {laptopVehicles.map((v) => (
+            <VehiclePhoto key={v.src} src={v.src} alt={v.alt} type={v.type} paint={v.paint} fit={v.fit} className="h-[92px] rounded-md" />
           ))}
         </div>
       </Panel>

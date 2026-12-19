@@ -8,9 +8,9 @@ import type { CSSProperties } from "react";
  * isometrically and sways slowly; every cube floats on its own rhythm.
  * Each story step has its own formation and the cubes glide between them:
  *   0 Get found   → four cubes gathered around a small core
- *   1 Get chosen  → a row of four, the chosen one lifted, the core in its place
+ *   1 Get chosen  → a staggered row, the chosen one lifted
  *   2 Get scaled  → four cubes around the glowing core (diamond)
- *   3 Get results → a rising staircase with the core as the top step
+ *   3 Get results → a rising three-step stair
  * Only transforms are animated, so the browser composites them on the GPU.
  */
 
@@ -18,49 +18,53 @@ type P = { x: number; y: number; z: number; s: number };
 
 const S = 124; // cube edge in px (scaled by the `size` prop)
 
-// All four cubes are visible in every step — changes are pure movement (no pop-in / fade-in).
-// Cubes never touch or stack on each other: every formation keeps a small gap between
-// neighbours, so their independent floating can never make them intersect.
+/*
+ * Collision-free choreography.
+ * Every pair of objects (cubes A,B,C,D and the core K) has ONE fixed axis along which
+ * it stays apart in EVERY formation, by at least half their combined edge + 6px:
+ *   A–B and C–D: along z (B in front of A, D in front of C)
+ *   every other pair: along x (A,B on the left · K in the middle · C,D on the right)
+ * Position and scale share the same ease, so the gap along that axis changes linearly
+ * between any two formations and never closes — cubes never touch or pass through each
+ * other, even when jumping straight from one step to any other.
+ */
 const FORMATIONS: P[][] = [
-  // 0 — Get found: four cubes gathered around a small core
+  // 0 — Get found: a 2×2 block around a small core
   [
-    { x: -82, y: 0, z: -82, s: 1 },
-    { x: -82, y: 0, z: 82, s: 1 },
-    { x: 82, y: 0, z: -82, s: 1 },
-    { x: 82, y: 0, z: 82, s: 1 },
+    { x: -90, y: 0, z: -90, s: 1 },
+    { x: -90, y: 0, z: 90, s: 1 },
+    { x: 90, y: 0, z: -90, s: 1 },
+    { x: 90, y: 0, z: 90, s: 1 },
   ],
-  // 1 — Get chosen: a row of four, the chosen one lifted (the core sits in the gap it leaves)
+  // 1 — Get chosen: a staggered row, the chosen cube lifted
   [
-    { x: -225, y: 45, z: 0, s: 0.95 },
-    { x: -75, y: 45, z: 0, s: 0.95 },
-    { x: 75, y: -90, z: 0, s: 1.08 },
-    { x: 225, y: 45, z: 0, s: 0.95 },
+    { x: -270, y: 45, z: -62, s: 0.95 },
+    { x: -135, y: 45, z: 62, s: 0.95 },
+    { x: 112, y: -80, z: -70, s: 1.05 },
+    { x: 245, y: 45, z: 70, s: 0.95 },
   ],
-  // 2 — Get scaled: diamond around the glowing core (like the reference)
+  // 2 — Get scaled: diamond around the glowing core
   [
-    { x: -118, y: 0, z: -118, s: 1 }, // top
-    { x: -118, y: 0, z: 118, s: 1 }, // left
-    { x: 118, y: 0, z: -118, s: 1 }, // right
-    { x: 118, y: 0, z: 118, s: 1 }, // bottom
+    { x: -118, y: 0, z: -118, s: 1 },
+    { x: -118, y: 0, z: 118, s: 1 },
+    { x: 118, y: 0, z: -118, s: 1 },
+    { x: 118, y: 0, z: 118, s: 1 },
   ],
-  // 3 — Get results: rising staircase, the core is the top step
+  // 3 — Get results: a rising three-step stair (pair · core · pair)
   [
-    { x: -236, y: 120, z: 0, s: 0.8 },
-    { x: -118, y: 60, z: 0, s: 0.85 },
-    { x: 0, y: 0, z: 0, s: 0.9 },
-    { x: 118, y: -60, z: 0, s: 0.95 },
+    { x: -170, y: 90, z: -74, s: 0.85 },
+    { x: -170, y: 90, z: 74, s: 0.85 },
+    { x: 130, y: -30, z: -76, s: 0.95 },
+    { x: 130, y: -30, z: 76, s: 0.95 },
   ],
 ];
 
-/**
- * The core is always visible and simply travels with the cubes on the same ease —
- * it never fades or pops. (Fading a 3D object also makes browsers flatten it, so we never do.)
- */
+/** The core always sits between the left pair and the right pair (along x). */
 const CORE: P[] = [
-  { x: 0, y: 0, z: 0, s: 0.3 }, // a small seed in the middle of the block
-  { x: 75, y: 45, z: 0, s: 0.7 }, // in the slot under the lifted cube
-  { x: 0, y: 0, z: 0, s: 0.7 }, // centre of the diamond
-  { x: 236, y: -120, z: 0, s: 0.78 }, // top of the staircase
+  { x: 0, y: 0, z: 0, s: 0.3 },
+  { x: -5, y: 10, z: -60, s: 0.6 },
+  { x: 0, y: 0, z: 0, s: 0.7 },
+  { x: -20, y: 30, z: 0, s: 0.8 },
 ];
 
 /** One shared, gentle ease for everything → every cube and the core move together. */
@@ -136,11 +140,11 @@ function Cube({ edge, tone = "glass" }: { edge: number; tone?: "glass" | "core" 
           bottom: "#14239e",
         }
       : {
-          top: "linear-gradient(135deg,rgba(238,247,255,.97),rgba(178,216,255,.95))",
-          front: "linear-gradient(160deg,rgba(170,212,255,.94),rgba(74,140,255,.92))",
-          side: "linear-gradient(160deg,rgba(120,180,255,.94),rgba(40,104,255,.94))",
-          back: "rgba(90,150,255,.9)",
-          bottom: "rgba(60,110,240,.9)",
+          top: "linear-gradient(135deg,rgb(238,247,255),rgb(178,216,255))",
+          front: "linear-gradient(160deg,rgb(170,212,255),rgb(74,140,255))",
+          side: "linear-gradient(160deg,rgb(120,180,255),rgb(40,104,255))",
+          back: "rgb(90,150,255)",
+          bottom: "rgb(60,110,240)",
         };
   const base: CSSProperties = {
     position: "absolute",

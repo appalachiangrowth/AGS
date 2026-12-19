@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { MegaMenu } from "./MegaMenu";
 import { ProductIcon } from "./ProductIcon";
 
-type MenuKey = "products" | "services" | null;
+type MenuKey = "products" | "services" | "clients" | null;
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -49,8 +49,9 @@ export function Header() {
   };
 
   const menus = [
-    { key: "products" as const, label: "Products", items: nav.products, title: "Our products", footer: "Four brands, one growth company." },
-    { key: "services" as const, label: "Services", items: nav.services, title: "What we do for clients", footer: "SEO, marketing, websites and AI — under one roof." },
+    { key: "products" as const, label: "Products", items: nav.products, title: "Our products", footer: "Two platforms we build and run ourselves.", footerLink: undefined },
+    { key: "services" as const, label: "Services", items: nav.services, title: "What we do for clients", footer: "SEO, marketing, websites and AI — under one roof.", footerLink: undefined },
+    { key: "clients" as const, label: "Our Clients", items: nav.clients, title: "Client work", footer: "Every project, in one place.", footerLink: { label: "View portfolio →", href: "/portfolio" } },
   ];
 
   return (
@@ -61,9 +62,11 @@ export function Header() {
         }`}
       >
         <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Logo />
+          <div className="shrink-0">
+            <Logo />
+          </div>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
             {menus.map((m) => (
               <div key={m.key} className="relative" onMouseEnter={() => enter(m.key)} onMouseLeave={leave}>
                 <button
@@ -72,29 +75,29 @@ export function Header() {
                   aria-controls={`menu-${m.key}`}
                   onClick={() => setOpen(open === m.key ? null : m.key)}
                   onFocus={() => enter(m.key)}
-                  className="flex items-center gap-1 rounded-full px-4 py-2 text-[15px] font-medium text-ink/85 transition-colors hover:text-ink"
+                  className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium text-ink/85 transition-colors hover:text-ink xl:px-4"
                 >
                   {m.label}
                   <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open === m.key ? "rotate-180" : ""}`} />
                 </button>
-                <MegaMenu id={`menu-${m.key}`} open={open === m.key} items={m.items} title={m.title} footer={m.footer} />
+                <MegaMenu id={`menu-${m.key}`} open={open === m.key} items={m.items} title={m.title} footer={m.footer} footerLink={m.footerLink} />
               </div>
             ))}
             {nav.links.map((l) => (
-              <Link key={l.label} href={l.href} className="rounded-full px-4 py-2 text-[15px] font-medium text-ink/85 transition-colors hover:text-ink">
+              <Link key={l.label} href={l.href} className={`whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium text-ink/85 transition-colors hover:text-ink xl:px-4 ${l.label === "Company" ? "hidden xl:block" : ""}`}>
                 {l.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            <Link href={site.dealerLogin} className="px-3 text-[15px] font-medium text-ink/85 hover:text-ink">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <Link href={site.dealerLogin} className="whitespace-nowrap px-3 text-[15px] font-medium text-ink/85 hover:text-ink">
               Log in
             </Link>
-            <Button href="#contact" variant="outline" size="sm" className="h-10 px-5">
+            <Button href="#contact" variant="outline" size="sm" className="hidden h-10 whitespace-nowrap px-5 xl:inline-flex">
               Contact sales
             </Button>
-            <Button href="#contact" arrow size="sm" className="h-10 px-5">
+            <Button href="#contact" arrow size="sm" className="h-10 whitespace-nowrap px-5">
               Get started
             </Button>
           </div>

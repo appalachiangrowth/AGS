@@ -1,4 +1,4 @@
-import { Car, Stethoscope, Flag, ShoppingBag, Search, Monitor, Megaphone, Bot } from "lucide-react";
+import { Car, CarFront, Stethoscope, Flag, ShoppingBag, Search, Monitor, Megaphone, Bot, Gauge } from "lucide-react";
 
 const map = {
   automotive: { Icon: Car, bg: "from-[#2F5BFF] to-[#5C8DFF]" },
@@ -9,6 +9,9 @@ const map = {
   web: { Icon: Monitor, bg: "from-[#5B45F5] to-[#9C8BFF]" },
   marketing: { Icon: Megaphone, bg: "from-[#0E9BE8] to-[#4CCBFB]" },
   ai: { Icon: Bot, bg: "from-[#8A4DEB] to-[#C59BFF]" },
+  peerless: { Icon: CarFront, bg: "from-[#2F5BFF] to-[#5C8DFF]" },
+  happy: { Icon: Gauge, bg: "from-[#0E9BE8] to-[#4CCBFB]" },
+  golf: { Icon: Flag, bg: "from-[#1F4FD8] to-[#6F9BFF]" },
 } as const;
 
 export function ProductIcon({ k, size = "md" }: { k: string; size?: "md" | "lg" }) {

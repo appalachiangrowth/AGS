@@ -119,7 +119,7 @@ export function ResultsShowcase() {
     const calc = () => {
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
-      setFit(Math.max(0.58, Math.min(1.16, (vw - 40) / STAGE_W, (vh - 48) / STAGE_H)));
+      setFit(vw < 1024 ? Math.min(1, (vw - 8) / (STAGE_W - 480)) : Math.max(0.58, Math.min(1.16, (vw - 40) / STAGE_W, (vh - 48) / STAGE_H)));
     };
     calc();
     window.addEventListener("resize", calc);
@@ -168,8 +168,8 @@ export function ResultsShowcase() {
         </Reveal>
       </div>
 
-      {/* ── Desktop: isometric stage ── */}
-      <div ref={stageRef} className="relative mx-auto mt-10 hidden lg:block" style={{ height: STAGE_H * fit }}>
+      {/* ── Isometric stage (every screen; the case text moves into cards below on phones) ── */}
+      <div ref={stageRef} className="relative mx-auto mt-6 lg:mt-10" style={{ height: STAGE_H * fit }}>
         <div
           className="absolute left-1/2 top-0 origin-top"
           style={{ width: STAGE_W, height: STAGE_H, transform: `translateX(-50%) scale(${fit})`, perspective: 3200, perspectiveOrigin: "50% 35%" }}
@@ -235,7 +235,7 @@ export function ResultsShowcase() {
           {CASES.map((c, i) => (
             <motion.div
               key={c.key}
-              className={`absolute w-[240px] ${c.pos}`}
+              className={`absolute hidden w-[240px] lg:block ${c.pos}`}
               initial={reduce ? false : { opacity: 0, x: c.from }}
               animate={show ? { opacity: 1, x: 0 } : undefined}
               transition={{ duration: 0.8, ease, delay: d(0.4 + i * 0.15) }}
@@ -249,7 +249,7 @@ export function ResultsShowcase() {
       </div>
 
       {/* ── Mobile / tablet: cards ── */}
-      <div className="container-x mt-10 grid gap-4 sm:grid-cols-2 lg:hidden">
+      <div className="container-x mt-6 grid gap-4 sm:grid-cols-2 lg:hidden">
         {CASES.map((c, i) => (
           <motion.div
             key={c.key}
@@ -616,7 +616,12 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
       <div className="absolute inset-0 rounded-[9px]" style={{ ...P3, transform: "translateZ(5.2px)", background: "linear-gradient(160deg,#8b92a1 0%,#737a89 48%,#5e6573 100%)" }}>
         <div className="absolute inset-0 rounded-[9px] shadow-[inset_0_0_0_0.6px_rgba(255,255,255,0.38),inset_0_-1px_1.5px_rgba(0,0,0,0.28)]" />
         {/* soft lid shadow falling on the deck near the hinge */}
-        <div className="absolute inset-x-0 top-0 h-[22%] rounded-t-[9px] bg-[linear-gradient(180deg,rgba(15,18,26,0.36),rgba(15,18,26,0))]" />
+        <motion.div
+          className="absolute inset-x-0 top-0 h-[22%] rounded-t-[9px] bg-[linear-gradient(180deg,rgba(15,18,26,0.36),rgba(15,18,26,0))]"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={show ? { opacity: 1 } : undefined}
+          transition={{ duration: 2.6, ease: "easeInOut", delay: reduce ? 0 : delay + 0.6 }}
+        />
         {/* broad specular highlight across the Space Gray aluminium */}
         <div className="absolute inset-0 rounded-[9px] bg-[linear-gradient(115deg,rgba(255,255,255,0)_30%,rgba(255,255,255,0.24)_48%,rgba(255,255,255,0)_62%)]" />
         {/* speaker grilles */}
@@ -663,8 +668,14 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
           className="absolute bottom-0 left-0"
           style={{ ...P3, width: w, height: lidH, transformOrigin: "50% 100%" }}
           initial={reduce ? false : { rotateX: -180 }}
-          animate={show ? { rotateX: -70 } : undefined}
-          transition={{ duration: 1.1, ease, delay: reduce ? 0 : delay }}
+          animate={show ? { rotateX: reduce ? -70 : [-180, -171, -70] } : undefined}
+          // heavy aluminium lid on a stiff friction hinge: a small "crack" as it unlatches,
+          // then a long, slow, even lift that eases to rest — no snap, no paper-page flip
+          transition={
+            reduce
+              ? { duration: 0 }
+              : { duration: 3.2, delay, times: [0, 0.14, 1], ease: [[0.3, 0, 0.6, 1], [0.45, 0.05, 0.25, 1]] }
+          }
         >
           {/* machined Space Gray lid edge thickness */}
           {[1, 2, 3, 4].map((k) => (
@@ -678,6 +689,15 @@ function Laptop({ w, d, show, reduce, delay, children }: { w: number; d: number;
               </div>
               <div className="relative h-full w-full overflow-hidden rounded-[2.5px] bg-white shadow-[0_0_10px_rgba(120,160,255,0.12)]">
                 {children}
+                {/* display is dark while closed and wakes up once the lid has opened */}
+                {!reduce && (
+                  <motion.div
+                    className="pointer-events-none absolute inset-0 bg-[#050608]"
+                    initial={{ opacity: 1 }}
+                    animate={show ? { opacity: 0 } : undefined}
+                    transition={{ duration: 0.9, ease: "easeOut", delay: delay + 2.9 }}
+                  />
+                )}
                 {/* subtle glass reflection */}
                 <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(118deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.02)_32%,rgba(255,255,255,0)_42%)]" />
               </div>
