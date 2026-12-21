@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AutoHero } from "@/components/automotive/AutoHero";
 import { Sprawl } from "@/components/automotive/Sprawl";
 import { Integrations } from "@/components/automotive/Integrations";
+import { GrowthStack } from "@/components/home/GrowthStack";
 import { WhyAGS } from "@/components/automotive/WhyAGS";
 import { TourVideo } from "@/components/automotive/TourVideo";
 
@@ -21,6 +22,7 @@ export default function AutomotivePage() {
       <AutoHero />
       <Sprawl />
       <Integrations />
+      <GrowthStack />
       <WhyAGS />
       <TourVideo />
     </>
