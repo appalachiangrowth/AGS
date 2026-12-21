@@ -1,229 +1,73 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Eye, Flame, Globe, Layers, Link2, Megaphone, MessageSquare, Receipt, Server, Store, Workflow } from "lucide-react";
-import { CarHive } from "./CarHive";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, BarChart3, Car, Share2, Users } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { site } from "@/lib/content";
-import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const STEP_MS = 5200;
 
-const REASONS = [
-  { Icon: Layers, title: "One centralized dealership platform", text: "Website, inventory, leads and marketing under a single login." },
-  { Icon: Workflow, title: "Less manual inventory management", text: "Add a car once and it updates everywhere it is listed." },
-  { Icon: Link2, title: "Connected website and customer data", text: "Every inquiry arrives with the buyer's browsing history attached." },
-  { Icon: Eye, title: "Better visibility into customer interest", text: "See which cars shoppers want and who is ready to buy." },
-  { Icon: Store, title: "Built for independent dealerships", text: "Designed around how small and mid-size lots actually work." },
+const TOOLS = [
+  { Icon: Car, title: "Inventory Management", text: "Add a car once and it updates everywhere it is listed." },
+  { Icon: Users, title: "Lead Generation", text: "Every inquiry lands in one inbox, with the buyer's history." },
+  { Icon: BarChart3, title: "Analytics", text: "See which cars shoppers want and who is ready to buy." },
+  { Icon: Share2, title: "Multi-Platform Posting", text: "Your website, CarGurus, 300+ sites and Facebook." },
 ];
 
-/**
- * Optional customer story. Leave as null until Peerless Auto Sales approves a quote and results,
- * then fill it in and it appears under the reasons.
- */
-const TESTIMONIAL: { quote: string; name: string; role: string } | null = null;
-
-/* ───────────── small glass UI scenes, one per reason ───────────── */
-
-const glass = "rounded-[20px] border border-white/70 bg-white/90 shadow-[0_30px_60px_-28px_rgba(7,11,31,.6)] backdrop-blur-xl";
-const pop = (d: number) => ({ initial: { opacity: 0, y: 14, scale: 0.94 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { type: "spring" as const, stiffness: 220, damping: 20, delay: d } });
-
-function SceneHub() {
-  const apps = [
-    { label: "Website", Icon: Globe },
-    { label: "Inventory", Icon: Layers },
-    { label: "Leads", Icon: MessageSquare },
-    { label: "Marketing", Icon: Megaphone },
-    { label: "Deals", Icon: Receipt },
-  ];
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <motion.div {...pop(0.05)} className={`${glass} w-[320px] p-5`}>
-        <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white">
-            <Layers className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="text-[16px] font-bold text-[#0b1033]">One login</p>
-            <p className="text-[12px] text-[#5b6480]">Everything your lot runs on</p>
-          </div>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {apps.map(({ label, Icon }, i) => (
-            <motion.span key={label} {...pop(0.35 + i * 0.12)} className="flex items-center gap-1.5 rounded-full border border-[#e6ebf3] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#1f2747]">
-              <Icon className="h-3.5 w-3.5 text-[#2f5bff]" /> {label}
-            </motion.span>
-          ))}
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-function ScenePublish() {
-  const dest = [
-    { label: "Your website", Icon: Globe },
-    { label: "CarGurus feed", Icon: Server },
-    { label: "Facebook", Icon: Megaphone },
-  ];
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <div className="w-[300px] space-y-2.5">
-        <motion.div {...pop(0.05)} className={`${glass} p-4`}>
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8a93ab]">Add vehicle</p>
-          <p className="mt-1 text-[16px] font-bold text-[#0b1033]">2022 Toyota RAV4 XLE</p>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-[15px] font-bold text-[#2f5bff]">$29,450</span>
-            <motion.span
-              initial={{ scale: 1 }}
-              animate={{ scale: [1, 0.92, 1] }}
-              transition={{ duration: 0.4, delay: 0.7 }}
-              className="rounded-full bg-[linear-gradient(100deg,#1f5bff,#2f8bff)] px-3.5 py-1.5 text-[12px] font-semibold text-white"
-            >
-              Publish once
-            </motion.span>
-          </div>
-        </motion.div>
-        {dest.map(({ label, Icon }, i) => (
-          <motion.div key={label} {...pop(1 + i * 0.35)} className={`${glass} flex items-center gap-3 px-4 py-3`}>
-            <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-[#eef3ff] text-[#2f5bff]">
-              <Icon className="h-4 w-4" />
-            </span>
-            <span className="text-[14px] font-semibold text-[#0b1033]">{label}</span>
-            <span className="ml-auto grid h-6 w-6 place-items-center rounded-full bg-[#22c55e] text-white">
-              <Check className="h-3.5 w-3.5" strokeWidth={3} />
-            </span>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SceneLead() {
-  const steps = ["Viewed 2022 RAV4 XLE · 3 times", "Scrolled the photo gallery to the end", "Opened the financing form", "Tapped call · 2 min ago"];
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <motion.div {...pop(0.05)} className={`${glass} w-[320px] p-5`}>
-        <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-[13px] font-bold text-white">JW</span>
-          <div>
-            <p className="text-[15px] font-bold text-[#0b1033]">New lead · Jordan W.</p>
-            <p className="text-[12px] text-[#5b6480]">Test drive request · Roanoke, VA</p>
-          </div>
-        </div>
-        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8a93ab]">Before they reached out</p>
-        <ul className="relative mt-2 space-y-2.5 pl-5">
-          <span aria-hidden className="absolute bottom-1 left-[5px] top-1 w-px bg-[#dbe4fb]" />
-          {steps.map((t, i) => (
-            <motion.li key={t} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, delay: 0.5 + i * 0.3, ease }} className="relative text-[13px] text-[#29304a]">
-              <span className="absolute -left-5 top-[5px] h-2.5 w-2.5 rounded-full border-2 border-white bg-[#2f5bff] shadow-[0_0_0_3px_rgba(47,91,255,.15)]" />
-              {t}
-            </motion.li>
-          ))}
-        </ul>
-      </motion.div>
-    </div>
-  );
-}
-
-function SceneDemand() {
-  const cars = [
-    { name: "2020 Ford Mustang", v: 100 },
-    { name: "2017 Toyota Tacoma", v: 92 },
-    { name: "2004 Toyota 4Runner", v: 84 },
-    { name: "2015 BMW 528i", v: 58 },
-  ];
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <motion.div {...pop(0.05)} className={`${glass} w-[330px] p-5`}>
-        <div className="flex items-center justify-between">
-          <p className="text-[15px] font-bold text-[#0b1033]">Vehicle demand</p>
-          <span className="flex items-center gap-1 rounded-full bg-[linear-gradient(90deg,#ff9f1a,#ff6a3d)] px-2 py-0.5 text-[10.5px] font-bold text-white">
-            <Flame className="h-3 w-3" /> 3 high-intent buyers
-          </span>
-        </div>
-        <div className="mt-4 space-y-3">
-          {cars.map((c, i) => (
-            <div key={c.name}>
-              <div className="flex justify-between text-[12.5px]">
-                <span className="font-semibold text-[#0b1033]">{c.name}</span>
-                <span className="font-bold text-[#2f5bff]">{c.v}</span>
-              </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#eef2fb]">
-                <motion.div
-                  className="h-full rounded-full"
-                  style={{ background: c.v > 90 ? "linear-gradient(90deg,#ff9f1a,#ff4d4d)" : "linear-gradient(90deg,#16a2ec,#2f5bff)" }}
-                  initial={{ width: 0 }}
-                  animate={{ width: `${c.v}%` }}
-                  transition={{ duration: 1.1, delay: 0.3 + i * 0.15, ease }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-function SceneLots() {
-  const lots = ["Single rooftop", "Growing used-car lot", "Several locations"];
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <motion.div {...pop(0.05)} className={`${glass} w-[320px] p-5`}>
-        <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white">
-          <Store className="h-5 w-5" />
-        </span>
-        <p className="mt-3 text-[17px] font-bold leading-snug text-[#0b1033]">Made for lots like yours</p>
-        <p className="mt-1 text-[12.5px] text-[#5b6480]">No enterprise contracts or IT team needed.</p>
-        <div className="mt-4 space-y-2">
-          {lots.map((l, i) => (
-            <motion.div key={l} {...pop(0.4 + i * 0.25)} className="flex items-center gap-2.5 rounded-[12px] border border-[#e6ebf3] bg-white px-3 py-2 text-[13px] font-semibold text-[#1f2747]">
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-[#e8efff] text-[#2f5bff]">
-                <Check className="h-3 w-3" strokeWidth={3} />
-              </span>
-              {l}
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-const SCENES: (() => ReactNode)[] = [() => <SceneHub />, () => <ScenePublish />, () => <SceneLead />, () => <SceneDemand />, () => <SceneLots />];
-
-/* ───────────── section ───────────── */
-
+/** "Less busywork. More cars sold." — the AGS Automotive showroom banner with the four core tools. */
 export function WhyAGS() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { amount: 0.35 });
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (!inView || paused || reduce) return;
-    const id = setTimeout(() => setActive((a) => (a + 1) % REASONS.length), STEP_MS);
-    return () => clearTimeout(id);
-  }, [active, inView, paused, reduce]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const imgScale = useTransform(scrollYProgress, [0, 1], reduce ? [1.08, 1.08] : [1.14, 1.03]);
+  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-3%", "3%"]);
 
   return (
-    <section ref={ref} aria-labelledby="why-title" className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3f6ff_100%)] py-24 md:py-32">
-      <div aria-hidden className="absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-[#6f9bff]/15 blur-[120px]" />
-      <div aria-hidden className="absolute -right-40 bottom-0 h-[520px] w-[520px] rounded-full bg-[#86d4fc]/20 blur-[120px]" />
+    <section ref={ref} aria-labelledby="why-title" className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3f6ff_100%)] py-20 md:py-28">
+      <div className="container-x">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1, ease }}
+          className="relative flex flex-col overflow-hidden rounded-[28px] border border-white bg-[#eef3ff] lg:block shadow-[0_50px_100px_-50px_rgba(26,31,113,.65)] md:rounded-[36px]"
+        >
+          {/* showroom photo: the AGS Automotive building */}
+          <div className="relative mx-4 h-[230px] overflow-hidden rounded-[22px] max-lg:order-2 sm:mx-10 sm:h-[340px] lg:absolute lg:inset-0 lg:m-0 lg:h-auto lg:rounded-none">
+            <motion.div style={{ scale: imgScale, y: imgY }} className="absolute inset-0 origin-[100%_25%] will-change-transform">
+              <Image
+                src="/automotive/hero-dealership.webp"
+                alt="AGS Automotive dealership building with a blue sedan out front"
+                fill
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover object-[94%_32%] lg:object-[100%_30%]"
+              />
+            </motion.div>
+            {/* light sweep across the glass */}
+            {!reduce && (
+              <motion.div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 w-[40%] bg-[linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)] mix-blend-soft-light"
+                initial={{ left: "-40%" }}
+                whileInView={{ left: ["-40%", "120%"] }}
+                viewport={{ once: false, amount: 0.4 }}
+                transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, repeatDelay: 4 }}
+              />
+            )}
+            {/* fades so the heading and tiles stay readable */}
+            <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(246,249,255,.97)_0%,rgba(246,249,255,.9)_28%,rgba(246,249,255,.35)_52%,transparent_70%)] lg:block" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-[45%] bg-[linear-gradient(180deg,transparent,rgba(238,243,255,.92)_75%,#eef3ff)] lg:block" />
+          </div>
 
-      <div className="container-x relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
-          {/* reasons */}
-          <div className="min-w-0" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          {/* heading */}
+          <div className="relative p-6 pb-5 max-lg:order-1 sm:p-10 sm:pb-7 lg:p-14 lg:pb-0">
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease }}
+              transition={{ duration: 0.6, ease, delay: 0.2 }}
               className="eyebrow text-[#2f5bff]"
             >
               Why AGS Automotive
@@ -233,105 +77,61 @@ export function WhyAGS() {
               initial={reduce ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, ease, delay: 0.05 }}
-              className="mt-4 text-[clamp(32px,3.8vw,56px)] font-bold leading-[1.03] tracking-[-0.04em] text-[#0b1033]"
+              transition={{ duration: 0.8, ease, delay: 0.28 }}
+              className="mt-3 max-w-[560px] text-[clamp(34px,4.6vw,68px)] font-bold leading-[1.02] tracking-[-0.045em] text-[#0b1033]"
             >
-              Less busywork. <span className="text-gradient">More cars sold.</span>
+              Less busywork.
+              <br />
+              <span className="text-gradient">More cars sold.</span>
             </motion.h2>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease, delay: 0.36 }}
+              className="mt-4 max-w-[420px] text-[clamp(16px,1.5vw,20px)] font-medium leading-snug text-[#29304a]"
+            >
+              Powerful tools for modern dealerships.
+            </motion.p>
+          </div>
 
-            <div role="tablist" aria-label="Reasons to choose AGS Automotive" className="mt-9 space-y-2">
-              {REASONS.map(({ Icon, title, text }, i) => {
-                const on = i === active;
-                return (
-                  <motion.button
-                    key={title}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    onClick={() => setActive(i)}
-                    initial={reduce ? false : { opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: 0.1 + i * 0.07, ease }}
-                    className={`group relative w-full overflow-hidden rounded-[20px] border px-4 py-3.5 text-left transition-[background,border-color,box-shadow] duration-500 ${
-                      on ? "border-white bg-white shadow-[0_24px_50px_-28px_rgba(47,91,255,.6)]" : "border-transparent hover:bg-white/60"
-                    }`}
-                  >
-                    <span className="flex items-center gap-4">
-                      <span
-                        className={`grid h-11 w-11 shrink-0 place-items-center rounded-[13px] transition-all duration-500 ${
-                          on ? "bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white shadow-[0_12px_24px_-12px_rgba(47,91,255,.9)]" : "bg-[#e9eefb] text-[#5b6480] group-hover:text-[#2f5bff]"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className={`text-[16.5px] font-bold tracking-[-0.01em] transition-colors duration-300 ${on ? "text-[#0b1033]" : "text-[#4a5470]"}`}>{title}</span>
-                    </span>
-                    <AnimatePresence initial={false}>
-                      {on && (
-                        <motion.p
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.4, ease }}
-                          className="overflow-hidden pl-[60px] text-[14.5px] leading-relaxed text-[#5b6480]"
-                        >
-                          <span className="block pt-1">{text}</span>
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-                    {on && (
-                      <span className="absolute inset-x-4 bottom-0 h-[3px] overflow-hidden rounded-full bg-[#eef2fb]">
-                        <motion.span
-                          key={`${active}-${paused}`}
-                          className="block h-full rounded-full bg-[linear-gradient(90deg,#2f5bff,#16a2ec)]"
-                          initial={{ width: "0%" }}
-                          animate={{ width: paused || reduce ? "100%" : "100%" }}
-                          transition={{ duration: paused || reduce ? 0 : STEP_MS / 1000, ease: "linear" }}
-                        />
-                      </span>
-                    )}
-                  </motion.button>
-                );
-              })}
-            </div>
-
-            {TESTIMONIAL && (
-              <figure className="mt-8 rounded-[20px] border border-[#e6ebf3] bg-white p-5 shadow-[0_18px_40px_-28px_rgba(47,91,255,.5)]">
-                <blockquote className="text-[16px] leading-relaxed text-[#1f2747]">“{TESTIMONIAL.quote}”</blockquote>
-                <figcaption className="mt-3 text-[13px] text-[#5b6480]">
-                  <b className="text-[#0b1033]">{TESTIMONIAL.name}</b> · {TESTIMONIAL.role}
-                </figcaption>
-              </figure>
-            )}
+          {/* tools + CTA */}
+          <div className="relative px-4 pb-8 pt-4 max-lg:order-3 sm:px-10 sm:pt-6 sm:pb-10 lg:mt-[clamp(120px,14vw,210px)] lg:px-14 lg:pb-12">
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+              {TOOLS.map(({ Icon, title, text }, i) => (
+                <motion.li
+                  key={title}
+                  initial={reduce ? false : { opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease, delay: 0.35 + i * 0.09 }}
+                  className="group flex flex-col items-center rounded-[20px] border border-white bg-white/90 px-3 py-5 text-center shadow-[0_22px_44px_-28px_rgba(26,31,113,.55)] backdrop-blur-md transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_56px_-26px_rgba(47,91,255,.6)] sm:px-5 sm:py-6"
+                >
+                  <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-[linear-gradient(135deg,#2f5bff,#16a2ec)] text-white shadow-[0_14px_28px_-12px_rgba(47,91,255,.9)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 sm:h-14 sm:w-14 sm:rounded-[16px]">
+                    <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.9} />
+                  </span>
+                  <span className="mt-3 text-[14.5px] font-bold leading-tight tracking-[-0.01em] text-[#0b1033] sm:mt-4 sm:text-[16.5px]">{title}</span>
+                  <span className="mt-1.5 hidden text-[13.5px] leading-snug text-[#5b6480] sm:block">{text}</span>
+                </motion.li>
+              ))}
+            </ul>
 
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.45, ease }}
-              className="mt-8"
+              transition={{ duration: 0.7, delay: 0.75, ease }}
+              className="mt-7 flex justify-center sm:mt-9"
             >
               <Link
                 href={site.demoSignup}
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[linear-gradient(100deg,#1f5bff,#2f8bff)] px-6 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(31,91,255,.85)] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[linear-gradient(100deg,#1f5bff,#2f8bff)] px-7 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(31,91,255,.85)] transition-transform hover:-translate-y-0.5"
               >
                 Create your demo account <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
           </div>
-
-          {/* living visual: real car photos on hexagon cards that join and split */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1, ease }}
-            className="relative min-w-0"
-          >
-            <CarHive active={active} total={REASONS.length} onPick={setActive} title={REASONS[active].title} scene={SCENES[active]()} reduce={!!reduce} live={inView} />
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
