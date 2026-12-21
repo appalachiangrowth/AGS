@@ -68,7 +68,8 @@ const CORE: P[] = [
 ];
 
 /** One shared, gentle ease for everything → every cube and the core move together. */
-const MOVE = { duration: 1.15, ease: [0.65, 0, 0.35, 1] as const };
+// quick, snappy glide (fast start, soft landing) so the cubes keep up with the scroll
+const MOVE = { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const };
 
 export function StoryCubes({ step, size = 1, className = "" }: { step: number; size?: number; className?: string }) {
   const reduce = useReducedMotion();

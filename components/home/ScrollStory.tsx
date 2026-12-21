@@ -97,7 +97,7 @@ export function ScrollStory() {
                     initial={{ opacity: 0, y: 32 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -24 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-brand sm:text-[15px]">
                       {storySteps[active].kicker}
