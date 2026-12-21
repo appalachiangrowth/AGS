@@ -1,17 +1,17 @@
-/** Content for the AGS Automotive product page. Times are chapter starts in /videos/ags-automotive-tour.mp4. */
+/** Content for the AGS Automotive product page. Times are chapter starts in /videos/ags-platform-demo.mp4. */
 
 export const TOUR = {
-  /* 4K product walkthrough (web encode), chapter starts taken from its captions */
-  src: "/videos/ags-walkthrough.mp4",
-  poster: "/videos/ags-walkthrough-poster.jpg",
-  length: "1:23",
+  /* full platform demo, 4K source (web encode at 1440p); chapter starts follow its captions and scene cuts */
+  src: "/videos/ags-platform-demo.mp4",
+  poster: "/videos/ags-platform-demo-poster.jpg",
+  length: "2:56",
   chapters: [
-    { t: 0, label: "One operating system" },
-    { t: 16, label: "Themes & live sync" },
-    { t: 24, label: "AI walkaround uploader" },
-    { t: 40, label: "300+ platforms & Facebook" },
-    { t: 56, label: "Financing & trade-in" },
-    { t: 64, label: "Visitor intelligence & deals" },
+    { t: 0, label: "Dashboard & AI command bar" },
+    { t: 12, label: "Inventory & AI VIN decoder" },
+    { t: 36, label: "Walkaround video listings" },
+    { t: 53, label: "Website, themes & storefront" },
+    { t: 86, label: "Leads, visitors & CRM" },
+    { t: 125, label: "Syndication, deals & forms" },
   ],
 };
 

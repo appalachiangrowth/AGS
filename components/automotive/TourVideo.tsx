@@ -14,7 +14,7 @@ export function TourVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [time, setTime] = useState(0);
-  const [dur, setDur] = useState(83);
+  const [dur, setDur] = useState(176);
 
   const seek = useCallback((t: number) => {
     const v = video.current;
@@ -48,7 +48,7 @@ export function TourVideo() {
           transition={{ duration: 0.8, ease }}
           className="mx-auto max-w-[760px] text-center text-[clamp(32px,4vw,58px)] font-bold leading-[1.04] tracking-[-0.04em] text-[#0b1033]"
         >
-          See the whole platform <span className="text-gradient">in under 90 seconds.</span>
+          See the whole platform <span className="text-gradient">in under 3 minutes.</span>
         </motion.h2>
 
         {/* chapters left · video centre · chapters right; the cards slide out from behind the video */}
@@ -86,7 +86,7 @@ export function TourVideo() {
                   preload="metadata"
                   playsInline
                   controls={started}
-                  onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 83)}
+                  onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 176)}
                   onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
                   onPlay={() => setStarted(true)}
                   className="aspect-video w-full"

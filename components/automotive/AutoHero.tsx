@@ -99,7 +99,7 @@ export function AutoHero() {
               <span className="grid h-10 w-10 place-items-center rounded-full bg-[#0b1033] text-white transition-transform group-hover:scale-110">
                 <Play className="h-4 w-4 translate-x-[1px] fill-current" />
               </span>
-              Watch the 90-sec tour
+              Watch the 3-min tour
             </button>
           </motion.div>
         </div>
