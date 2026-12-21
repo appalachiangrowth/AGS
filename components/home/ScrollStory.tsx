@@ -22,16 +22,26 @@ export function ScrollStory() {
   const n = storySteps.length;
   const mobile = useIsMobile();
 
+  // Short, snappy steps: a little scroll (TRIGGER of the screen) moves to the next service,
+  // then the scene holds for the rest of that step (STEP of the screen) so it never feels rushed.
+  const STEP = 0.42;
+  const TRIGGER = 0.1;
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999))));
+    const el = ref.current;
+    if (!el) return;
+    const vh = window.innerHeight;
+    const scrolled = v * (el.offsetHeight - vh);
+    const next = scrolled < TRIGGER * vh ? 0 : Math.floor((scrolled - TRIGGER * vh) / (STEP * vh)) + 1;
+    setActive(Math.min(n - 1, Math.max(0, next)));
   });
 
   const goTo = (i: number) => {
     const el = ref.current;
     if (!el) return;
+    const vh = window.innerHeight;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const travel = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + travel * ((i + 0.5) / n), behavior: "smooth" });
+    const offset = i === 0 ? 0 : (TRIGGER + (i - 1) * STEP + 0.12) * vh;
+    window.scrollTo({ top: top + offset, behavior: "smooth" });
   };
 
   return (
@@ -73,7 +83,7 @@ export function ScrollStory() {
       </div>
 
       {/* ── Pinned scroll scene (every screen size) ── */}
-      <div ref={ref} className="relative h-[400vh]">
+      <div ref={ref} className="relative h-[250vh]">
         <div className="sticky top-[var(--header-h)] h-[calc(100vh-var(--header-h))] overflow-hidden">
           <WaveBackdrop />
 

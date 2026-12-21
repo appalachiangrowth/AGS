@@ -86,14 +86,14 @@ export function GrowthStack() {
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   // subtle spring physics on top of the raw scroll position
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.35 });
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 32, mass: 0.3 });
 
-  const deviceScale = useTransform(progress, [0, 0.55], [DEVICE_SCALE * (reduce ? 1 : 1.05), DEVICE_SCALE]);
-  const deviceTilt = useTransform(progress, [0, 0.55], [reduce ? 4 : 12, 4]);
-  const headingOpacity = useTransform(progress, [0.02, 0.16], [1, reduce ? 1 : 0]);
-  const headingY = useTransform(progress, [0.02, 0.16], [0, reduce ? 0 : -40]);
-  const stripOpacity = useTransform(progress, [0.45, 0.7], [reduce ? 1 : 0, 1]);
-  const stripY = useTransform(progress, [0.45, 0.7], [reduce ? 0 : 24, 0]);
+  const deviceScale = useTransform(progress, [0, 0.4], [DEVICE_SCALE * (reduce ? 1 : 1.05), DEVICE_SCALE]);
+  const deviceTilt = useTransform(progress, [0, 0.4], [reduce ? 4 : 12, 4]);
+  const headingOpacity = useTransform(progress, [0, 0.1], [1, reduce ? 1 : 0]);
+  const headingY = useTransform(progress, [0, 0.1], [0, reduce ? 0 : -40]);
+  const stripOpacity = useTransform(progress, [0.32, 0.5], [reduce ? 1 : 0, 1]);
+  const stripY = useTransform(progress, [0.32, 0.5], [reduce ? 0 : 24, 0]);
 
   // scale the whole stage so every card fits inside it (never reaching the headline)
   useEffect(() => {
@@ -114,7 +114,7 @@ export function GrowthStack() {
       <div className="pt-16 lg:hidden">
         <Heading id="stack-title-m" />
       </div>
-      <div ref={ref} className="relative h-[260vh] lg:h-[280vh]">
+      <div ref={ref} className="relative h-[200vh] lg:h-[210vh]">
         <div className="sticky top-[var(--header-h)] flex h-[calc(100vh-var(--header-h))] flex-col overflow-hidden">
           {/* headline overlays the top of the stage and fades out as the cards arrive */}
           <motion.div style={{ opacity: headingOpacity, y: headingY }} className="pointer-events-none absolute inset-x-0 top-0 z-30 hidden pt-8 lg:block">
@@ -236,8 +236,8 @@ function Outcomes() {
 }
 
 function FlyCard({ f, i, progress, reduce, origin, cardW, big }: { f: Feature; i: number; progress: MotionValue<number>; reduce: boolean; origin: { x: number; y: number }; cardW: number; big: boolean }) {
-  const s = 0.05 + (i % 4) * 0.04; // gentle stagger
-  const e = 0.47 + (i % 4) * 0.04;
+  const s = 0.02 + (i % 4) * 0.03; // gentle stagger; cards are in place after a short scroll
+  const e = 0.3 + (i % 4) * 0.03;
   const x = useTransform(progress, [s, e], [reduce ? f.x : origin.x + (f.x - origin.x) * 0.12, f.x]);
   const y = useTransform(progress, [s, e], [reduce ? f.y : origin.y + (f.y - origin.y) * 0.12, f.y]);
   const scale = useTransform(progress, [s, e], [reduce ? 1 : 0.55, 1]);
