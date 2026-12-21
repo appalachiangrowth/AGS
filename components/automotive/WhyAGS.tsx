@@ -21,7 +21,7 @@ export function WhyAGS() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const imgScale = useTransform(scrollYProgress, [0, 1], reduce ? [1.08, 1.08] : [1.14, 1.03]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], reduce ? [1.02, 1.02] : [1.06, 1]);
   const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-3%", "3%"]);
 
   return (
@@ -32,71 +32,66 @@ export function WhyAGS() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 1, ease }}
-          className="relative flex flex-col overflow-hidden rounded-[28px] border border-white bg-[#eef3ff] lg:block shadow-[0_50px_100px_-50px_rgba(26,31,113,.65)] md:rounded-[36px]"
+          className="relative overflow-hidden rounded-[28px] border border-white bg-[#eef3ff] shadow-[0_50px_100px_-50px_rgba(26,31,113,.65)] md:rounded-[36px]"
         >
-          {/* showroom photo: the AGS Automotive building */}
-          <div className="relative mx-4 h-[230px] overflow-hidden rounded-[22px] max-lg:order-2 sm:mx-10 sm:h-[340px] lg:absolute lg:inset-0 lg:m-0 lg:h-auto lg:rounded-none">
-            <motion.div style={{ scale: imgScale, y: imgY }} className="absolute inset-0 origin-[100%_25%] will-change-transform">
-              <Image
-                src="/automotive/hero-dealership.webp"
-                alt="AGS Automotive dealership building with a blue sedan out front"
-                fill
-                sizes="(min-width: 1280px) 1200px, 100vw"
-                className="object-cover object-[94%_32%] lg:object-[100%_30%]"
-              />
-            </motion.div>
-            {/* light sweep across the glass */}
-            {!reduce && (
-              <motion.div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 w-[40%] bg-[linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)] mix-blend-soft-light"
-                initial={{ left: "-40%" }}
-                whileInView={{ left: ["-40%", "120%"] }}
-                viewport={{ once: false, amount: 0.4 }}
-                transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, repeatDelay: 4 }}
-              />
-            )}
-            {/* fades so the heading and tiles stay readable */}
-            <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(246,249,255,.97)_0%,rgba(246,249,255,.9)_28%,rgba(246,249,255,.35)_52%,transparent_70%)] lg:block" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-[45%] bg-[linear-gradient(180deg,transparent,rgba(238,243,255,.92)_75%,#eef3ff)] lg:block" />
-          </div>
+          {/* showroom photo: the AGS Automotive building with cars out front; the heading sits on the sky */}
+          <div className="relative flex flex-col lg:block lg:aspect-[2/1] lg:max-h-[640px] lg:w-full">
+            <div className="relative order-2 mx-4 aspect-[16/9] overflow-hidden rounded-[22px] shadow-[0_30px_60px_-40px_rgba(26,31,113,.6)] sm:mx-10 lg:absolute lg:inset-0 lg:m-0 lg:aspect-auto lg:rounded-none lg:shadow-none">
+              <motion.div style={{ scale: imgScale, y: imgY }} className="absolute inset-0 origin-[60%_60%] will-change-transform">
+                <Image
+                  src="/automotive/dealership-lot.webp"
+                  alt="Modern car dealership with rows of cars on the lot under a sunny sky"
+                  fill
+                  sizes="(min-width: 1280px) 1200px, 100vw"
+                  className="object-cover object-[62%_60%] lg:object-[50%_55%]"
+                />
+              </motion.div>
+              {/* light sweep across the glass */}
+              {!reduce && (
+                <motion.div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 w-[40%] bg-[linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)] mix-blend-soft-light"
+                  initial={{ left: "-40%" }}
+                  whileInView={{ left: ["-40%", "120%"] }}
+                  viewport={{ once: false, amount: 0.4 }}
+                  transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, repeatDelay: 4 }}
+                />
+              )}
+              {/* soft fade behind the heading (top left) and into the tiles (bottom) */}
+                            <div aria-hidden className="absolute inset-0 hidden bg-[radial-gradient(ellipse_64%_92%_at_0%_0%,rgba(246,249,255,.99)_0%,rgba(246,249,255,.96)_42%,rgba(246,249,255,.6)_66%,rgba(246,249,255,0)_100%)] lg:block" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-[26%] bg-[linear-gradient(180deg,transparent,rgba(238,243,255,.85)_70%,#eef3ff)] lg:block" />
+            </div>
 
-          {/* heading */}
-          <div className="relative p-6 pb-5 max-lg:order-1 sm:p-10 sm:pb-7 lg:p-14 lg:pb-0">
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease, delay: 0.2 }}
-              className="eyebrow text-[#2f5bff]"
-            >
-              Why AGS Automotive
-            </motion.p>
-            <motion.h2
-              id="why-title"
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease, delay: 0.28 }}
-              className="mt-3 max-w-[560px] text-[clamp(34px,4.6vw,68px)] font-bold leading-[1.02] tracking-[-0.045em] text-[#0b1033]"
-            >
-              Less busywork.
-              <br />
-              <span className="text-gradient">More cars sold.</span>
-            </motion.h2>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease, delay: 0.36 }}
-              className="mt-4 max-w-[420px] text-[clamp(16px,1.5vw,20px)] font-medium leading-snug text-[#29304a]"
-            >
-              Powerful tools for modern dealerships.
-            </motion.p>
+            {/* heading */}
+            <div className="relative order-1 p-6 pb-5 sm:p-10 sm:pb-7 lg:absolute lg:left-0 lg:top-0 lg:p-12 xl:p-14">
+              <div>
+              <motion.h2
+                id="why-title"
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease, delay: 0.28 }}
+                className="text-[clamp(34px,4vw,58px)] font-bold leading-[1.02] tracking-[-0.045em] text-[#0b1033]"
+              >
+                Less busywork.
+                <br />
+                <span className="text-gradient">More cars sold.</span>
+              </motion.h2>
+              </div>
+              <motion.p
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease, delay: 0.36 }}
+                className="mt-3 max-w-[420px] text-[clamp(16px,1.4vw,19px)] font-semibold leading-snug text-[#141a3a] lg:mt-4 lg:[text-shadow:0_1px_12px_rgba(255,255,255,1),0_0_2px_rgba(255,255,255,.9)]"
+              >
+                Powerful tools for modern dealerships.
+              </motion.p>
+            </div>
           </div>
 
           {/* tools + CTA */}
-          <div className="relative px-4 pb-8 pt-4 max-lg:order-3 sm:px-10 sm:pt-6 sm:pb-10 lg:mt-[clamp(120px,14vw,210px)] lg:px-14 lg:pb-12">
+          <div className="relative z-10 px-4 pb-8 pt-6 sm:px-10 sm:pb-10 lg:-mt-[48px] xl:-mt-[64px] lg:px-14 lg:pb-12 lg:pt-0">
             <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
               {TOOLS.map(({ Icon, title, text }, i) => (
                 <motion.li
