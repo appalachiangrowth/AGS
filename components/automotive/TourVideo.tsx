@@ -40,45 +40,34 @@ export function TourVideo() {
       <div aria-hidden className="absolute inset-0 -z-10 opacity-[.35] [background:radial-gradient(circle,#c9d6f5_1px,transparent_1.5px)_0_0/26px_26px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
 
       <div className="container-x">
-        <div className="mx-auto max-w-[760px] text-center">
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }}
-            className="eyebrow text-[#2f5bff]"
-          >
-            Guided tour · 4K walkthrough
-          </motion.p>
-          <motion.h2
-            id="tour-title"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.05 }}
-            className="mt-4 text-[clamp(32px,4vw,58px)] font-bold leading-[1.04] tracking-[-0.04em] text-[#0b1033]"
-          >
-            See the whole platform <span className="text-gradient">in under 90 seconds.</span>
-          </motion.h2>
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease, delay: 0.12 }}
-            className="mt-5 text-[17px] leading-relaxed text-[#4a5470]"
-          >
-            Real screens from the dealer portal. Pick a chapter to jump straight to the part you care about.
-          </motion.p>
-        </div>
+        <motion.h2
+          id="tour-title"
+          initial={reduce ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease }}
+          className="mx-auto max-w-[760px] text-center text-[clamp(32px,4vw,58px)] font-bold leading-[1.04] tracking-[-0.04em] text-[#0b1033]"
+        >
+          See the whole platform <span className="text-gradient">in under 90 seconds.</span>
+        </motion.h2>
 
-        <div className="mt-14 grid items-start gap-6 lg:grid-cols-[1fr_330px] lg:gap-8">
+        {/* chapters left · video centre · chapters right; the cards slide out from behind the video */}
+        <motion.div
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.3 }}
+          className="mx-auto mt-14 grid max-w-[1320px] items-center gap-5 lg:grid-cols-[minmax(0,230px)_minmax(0,1fr)_minmax(0,230px)] xl:grid-cols-[250px_minmax(0,1fr)_250px] xl:gap-7"
+        >
+          <ol className="grid gap-3 max-lg:hidden">
+            {chapters.slice(0, 3).map((c, i) => (
+              <Chapter key={c.label} c={c} i={i} side="left" active={active} started={started} time={time} seek={seek} reduce={!!reduce} />
+            ))}
+          </ol>
+
           {/* video in a browser frame */}
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, ease }}
-            className="relative min-w-0"
+            variants={{ hidden: reduce ? {} : { opacity: 0, y: 30, scale: 0.96 }, shown: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease } } }}
+            className="relative z-10 min-w-0"
           >
             <div aria-hidden className="absolute -inset-x-6 -bottom-8 top-10 -z-10 rounded-[44px] bg-[linear-gradient(120deg,#2f5bff40,#16a2ec33,#5b45f540)] blur-[50px]" />
             <div className="overflow-hidden rounded-[24px] border border-white bg-white p-1.5 shadow-[0_50px_100px_-45px_rgba(26,31,113,.6)] md:p-2">
@@ -109,11 +98,11 @@ export function TourVideo() {
                     aria-label="Play the AGS Automotive tour"
                     className="group absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_50%,rgba(11,16,51,.05),rgba(11,16,51,.35))]"
                   >
-                    <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] sm:h-20 sm:w-20 text-white shadow-[0_20px_50px_-10px_rgba(47,91,255,.9)] transition-transform duration-300 group-hover:scale-110 md:h-24 md:w-24">
+                    <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white shadow-[0_20px_50px_-10px_rgba(47,91,255,.9)] transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
                       <span className="absolute inset-0 animate-ping rounded-full bg-[#2f5bff]/35 [animation-duration:2.2s]" />
-                      <Play className="relative h-6 w-6 translate-x-[2px] fill-current sm:h-8 sm:w-8 md:h-9 md:w-9" />
+                      <Play className="relative h-6 w-6 translate-x-[2px] fill-current sm:h-8 sm:w-8" />
                     </span>
-                    <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] sm:bottom-4 sm:left-4 sm:px-3.5 sm:py-1.5 sm:text-[12.5px] font-semibold text-[#0b1033] shadow-[0_10px_24px_-12px_rgba(7,11,31,.6)] md:bottom-5 md:left-5">
+                    <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#0b1033] shadow-[0_10px_24px_-12px_rgba(7,11,31,.6)] sm:bottom-4 sm:left-4 sm:px-3.5 sm:py-1.5 sm:text-[12.5px]">
                       {TOUR.length} · sound on
                     </span>
                   </button>
@@ -122,49 +111,65 @@ export function TourVideo() {
             </div>
           </motion.div>
 
-          {/* chapters */}
-          <ol className="grid content-start gap-2 sm:grid-cols-2 lg:grid-cols-1">
-            {chapters.map((c, i) => {
-              const on = i === active && started;
-              const pct = on ? ((time - c.t) / (c.end - c.t)) * 100 : time >= c.end && started ? 100 : 0;
-              return (
-                <motion.li
-                  key={c.label}
-                  initial={reduce ? false : { opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.06, ease }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => seek(c.t)}
-                    className={`group relative w-full overflow-hidden rounded-[16px] border px-4 py-3.5 text-left transition-[background,border-color,box-shadow] duration-300 ${
-                      on
-                        ? "border-[#cfdcff] bg-white shadow-[0_18px_40px_-22px_rgba(47,91,255,.7)]"
-                        : "border-[#e6ebf3] bg-white/70 hover:border-[#cfdcff] hover:bg-white hover:shadow-[0_14px_32px_-24px_rgba(47,91,255,.6)]"
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span
-                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-[10px] font-mono text-[11.5px] font-semibold transition-colors ${
-                          on ? "bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white" : "bg-[#eef3ff] text-[#2f5bff]"
-                        }`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="flex-1 text-[14.5px] font-semibold text-[#0b1033]">{c.label}</span>
-                      <span className={`font-mono text-[12px] ${on ? "text-[#2f5bff]" : "text-[#8a93ab]"}`}>{fmt(c.t)}</span>
-                    </span>
-                    <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#eef2fb]">
-                      <span className="block h-full bg-[linear-gradient(90deg,#2f5bff,#16a2ec)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
-                    </span>
-                  </button>
-                </motion.li>
-              );
-            })}
+          <ol className="grid gap-3 max-lg:hidden">
+            {chapters.slice(3).map((c, i) => (
+              <Chapter key={c.label} c={c} i={i + 3} side="right" active={active} started={started} time={time} seek={seek} reduce={!!reduce} />
+            ))}
           </ol>
-        </div>
+
+          {/* phones and small tablets: all chapters under the video */}
+          <ol className="grid gap-2 sm:grid-cols-2 lg:hidden">
+            {chapters.map((c, i) => (
+              <Chapter key={c.label} c={c} i={i} side="below" active={active} started={started} time={time} seek={seek} reduce={!!reduce} />
+            ))}
+          </ol>
+        </motion.div>
       </div>
     </section>
+  );
+}
+
+type ChapterItem = { t: number; label: string; end: number };
+
+/** One chapter card. On wide screens it slides out sideways from behind the video when the section comes into view. */
+function Chapter({ c, i, side, active, started, time, seek, reduce }: { c: ChapterItem; i: number; side: "left" | "right" | "below"; active: number; started: boolean; time: number; seek: (t: number) => void; reduce: boolean }) {
+  const on = i === active && started;
+  const pct = on ? ((time - c.t) / (c.end - c.t)) * 100 : time >= c.end && started ? 100 : 0;
+  const fromX = side === "left" ? 160 : side === "right" ? -160 : 0;
+  const order = side === "below" ? i : i % 3;
+  return (
+    <motion.li
+      variants={{
+        hidden: reduce ? {} : { opacity: 0, x: fromX, y: side === "below" ? 16 : 0, scale: side === "below" ? 1 : 0.85 },
+        shown: { opacity: 1, x: 0, y: 0, scale: 1, transition: { type: "spring", stiffness: 120, damping: 18, delay: 0.45 + order * 0.12 } },
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => seek(c.t)}
+        className={`group relative w-full overflow-hidden rounded-[16px] border px-4 py-3.5 text-left transition-[background,border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 ${
+          on
+            ? "border-[#cfdcff] bg-white shadow-[0_18px_40px_-22px_rgba(47,91,255,.7)]"
+            : "border-[#e6ebf3] bg-white/80 shadow-[0_14px_32px_-26px_rgba(26,31,113,.5)] hover:border-[#cfdcff] hover:bg-white"
+        }`}
+      >
+        <span className="flex items-center gap-3">
+          <span
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-[10px] font-mono text-[11.5px] font-semibold transition-colors ${
+              on ? "bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white" : "bg-[#eef3ff] text-[#2f5bff]"
+            }`}
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[14px] font-semibold leading-snug text-[#0b1033]">{c.label}</span>
+            <span className={`mt-0.5 block font-mono text-[11.5px] ${on ? "text-[#2f5bff]" : "text-[#8a93ab]"}`}>{fmt(c.t)}</span>
+          </span>
+        </span>
+        <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#eef2fb]">
+          <span className="block h-full bg-[linear-gradient(90deg,#2f5bff,#16a2ec)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+        </span>
+      </button>
+    </motion.li>
   );
 }
