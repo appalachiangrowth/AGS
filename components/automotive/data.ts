@@ -1,16 +1,17 @@
 /** Content for the AGS Automotive product page. Times are chapter starts in /videos/ags-automotive-tour.mp4. */
 
 export const TOUR = {
-  src: "/videos/ags-automotive-tour.mp4",
-  poster: "/images/ags-tour-poster.jpg",
+  /* 4K product walkthrough (web encode), chapter starts taken from its captions */
+  src: "/videos/ags-walkthrough.mp4",
+  poster: "/videos/ags-walkthrough-poster.jpg",
+  length: "1:23",
   chapters: [
-    { t: 0, label: "Why one platform" },
-    { t: 20, label: "Websites & SEO" },
-    { t: 50, label: "Dealer portal & inventory" },
-    { t: 85, label: "Built-in CRM" },
-    { t: 110, label: "CarGurus syndication" },
-    { t: 135, label: "Facebook automation" },
-    { t: 165, label: "Platform admin" },
+    { t: 0, label: "One operating system" },
+    { t: 16, label: "Themes & live sync" },
+    { t: 24, label: "AI walkaround uploader" },
+    { t: 40, label: "300+ platforms & Facebook" },
+    { t: 56, label: "Financing & trade-in" },
+    { t: 64, label: "Visitor intelligence & deals" },
   ],
 };
 

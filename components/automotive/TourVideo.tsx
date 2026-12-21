@@ -12,7 +12,7 @@ export function TourVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [time, setTime] = useState(0);
-  const [dur, setDur] = useState(200);
+  const [dur, setDur] = useState(83);
 
   const seek = useCallback((t: number) => {
     const v = video.current;
@@ -38,11 +38,11 @@ export function TourVideo() {
 
       <div className="container-x">
         <div className="mx-auto max-w-[760px] text-center">
-          <p className="eyebrow text-[#7fb1ff]">Guided tour</p>
+          <p className="eyebrow text-[#7fb1ff]">Guided tour · 4K walkthrough</p>
           <h2 id="tour-title" className="mt-4 text-[clamp(32px,4vw,58px)] font-bold leading-[1.04] tracking-[-0.04em]">
-            See the whole platform <span className="bg-[linear-gradient(100deg,#7fb1ff,#86d4fc)] bg-clip-text text-transparent">in three minutes.</span>
+            See the whole platform <span className="bg-[linear-gradient(100deg,#7fb1ff,#86d4fc)] bg-clip-text text-transparent">in under 90 seconds.</span>
           </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/65">Pick a chapter to jump straight to the part you care about.</p>
+          <p className="mt-5 text-[17px] leading-relaxed text-white/65">Real screens from the dealer portal. Pick a chapter to jump straight to the part you care about.</p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
@@ -60,7 +60,7 @@ export function TourVideo() {
               preload="metadata"
               playsInline
               controls={started}
-              onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 200)}
+              onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 83)}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
               onPlay={() => setStarted(true)}
               className="aspect-video w-full"
@@ -71,7 +71,7 @@ export function TourVideo() {
                   <span className="absolute inset-0 animate-ping rounded-full bg-white/40 [animation-duration:2.2s]" />
                   <Play className="relative h-9 w-9 translate-x-[3px] fill-current" />
                 </span>
-                <span className="absolute bottom-6 left-6 rounded-full bg-black/45 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur">3:20 · sound on</span>
+                <span className="absolute bottom-6 left-6 rounded-full bg-black/45 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur">{TOUR.length} · sound on</span>
               </button>
             )}
           </motion.div>

@@ -4,7 +4,6 @@ import { Sprawl } from "@/components/automotive/Sprawl";
 import { Integrations } from "@/components/automotive/Integrations";
 import { WhyAGS } from "@/components/automotive/WhyAGS";
 import { TourVideo } from "@/components/automotive/TourVideo";
-import { Walkthrough } from "@/components/automotive/Walkthrough";
 
 export const metadata: Metadata = {
   title: "AGS Automotive — The all-in-one dealership platform",
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
 
 /**
  * AGS Automotive product page: hero, everything a dealership needs, integrations, why AGS,
- * the guided explainer tour and the 4K product walkthrough. The site footer follows.
+ * and the guided product tour (4K walkthrough). The site footer follows.
  */
 export default function AutomotivePage() {
   return (
@@ -24,7 +23,6 @@ export default function AutomotivePage() {
       <Integrations />
       <WhyAGS />
       <TourVideo />
-      <Walkthrough />
     </>
   );
 }
