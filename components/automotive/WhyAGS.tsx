@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Eye, Flame, Globe, Layers, Link2, Megaphone, MessageSquare, Receipt, Server, Store, Workflow } from "lucide-react";
-import Image from "next/image";
+import { CarHive } from "./CarHive";
 import Link from "next/link";
 import { site } from "@/lib/content";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -31,34 +31,30 @@ const pop = (d: number) => ({ initial: { opacity: 0, y: 14, scale: 0.94 }, anima
 
 function SceneHub() {
   const apps = [
-    { label: "Website", Icon: Globe, x: -150, y: -110 },
-    { label: "Inventory", Icon: Layers, x: 150, y: -110 },
-    { label: "Leads", Icon: MessageSquare, x: -170, y: 40 },
-    { label: "Marketing", Icon: Megaphone, x: 170, y: 40 },
-    { label: "Deals", Icon: Receipt, x: 0, y: 140 },
+    { label: "Website", Icon: Globe },
+    { label: "Inventory", Icon: Layers },
+    { label: "Leads", Icon: MessageSquare },
+    { label: "Marketing", Icon: Megaphone },
+    { label: "Deals", Icon: Receipt },
   ];
   return (
-    <div className="relative h-full w-full">
-      {apps.map(({ label, Icon, x, y }, i) => (
-        <motion.div
-          key={label}
-          className="absolute left-1/2 top-1/2"
-          initial={{ x, y, opacity: 0, scale: 0.8 }}
-          animate={{ x: [x, x, 0], y: [y, y, 0], opacity: [0, 1, 0], scale: [0.8, 1, 0.5] }}
-          transition={{ duration: 2.2, times: [0, 0.35, 1], delay: 0.1 + i * 0.08, ease: "easeInOut" }}
-        >
-          <span className={`${glass} flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#0b1033]`}>
-            <Icon className="h-4 w-4 text-[#2f5bff]" /> {label}
+    <div className="flex h-full w-full items-center justify-center">
+      <motion.div {...pop(0.05)} className={`${glass} w-[320px] p-5`}>
+        <div className="flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white">
+            <Layers className="h-5 w-5" />
           </span>
-        </motion.div>
-      ))}
-      <motion.div {...pop(1.9)} className="absolute left-1/2 top-1/2 w-[280px] -translate-x-1/2 -translate-y-1/2">
-        <div className={`${glass} p-5 text-center`}>
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-[14px] bg-[linear-gradient(135deg,#2f5bff,#5b45f5)] text-white">
-            <Layers className="h-6 w-6" />
-          </span>
-          <p className="mt-3 text-[17px] font-bold text-[#0b1033]">One login</p>
-          <p className="text-[12.5px] text-[#5b6480]">Website · Inventory · Leads · Marketing · Deals</p>
+          <div>
+            <p className="text-[16px] font-bold text-[#0b1033]">One login</p>
+            <p className="text-[12px] text-[#5b6480]">Everything your lot runs on</p>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {apps.map(({ label, Icon }, i) => (
+            <motion.span key={label} {...pop(0.35 + i * 0.12)} className="flex items-center gap-1.5 rounded-full border border-[#e6ebf3] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#1f2747]">
+              <Icon className="h-3.5 w-3.5 text-[#2f5bff]" /> {label}
+            </motion.span>
+          ))}
         </div>
       </motion.div>
     </div>
@@ -325,57 +321,15 @@ export function WhyAGS() {
             </motion.div>
           </div>
 
-          {/* living visual */}
+          {/* living visual: real car photos on hexagon cards that join and split */}
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40, rotateX: 8 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            initial={reduce ? false : { opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1, ease }}
-            className="relative min-w-0 [perspective:2000px]"
+            className="relative min-w-0"
           >
-            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[48px] bg-[linear-gradient(120deg,#2f5bff33,#16a2ec2e,#5b45f533)] blur-[50px]" />
-            <div className="relative aspect-[1/1] overflow-hidden rounded-[32px] border border-white/80 shadow-[0_50px_100px_-45px_rgba(26,31,113,.7)] sm:aspect-[6/5]">
-              <Image src="/automotive/why-showroom.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="scale-105 object-cover object-[40%_50%]" />
-              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,rgba(11,16,51,.55)_0%,rgba(31,60,190,.45)_55%,rgba(7,11,31,.75)_100%)]" />
-              <div aria-hidden className="absolute inset-0 opacity-30 [background:linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px)_0_0/40px_40px,linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)_0_0/40px_40px]" />
-
-              {/* step counter */}
-              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
-                <span className="tabular-nums">0{active + 1}</span>
-                <span className="text-white/50">/ 0{REASONS.length}</span>
-              </div>
-              <div className="absolute right-5 top-5 flex gap-1.5">
-                {REASONS.map((r, i) => (
-                  <button
-                    key={r.title}
-                    type="button"
-                    aria-label={r.title}
-                    onClick={() => setActive(i)}
-                    className={`h-2 rounded-full transition-all duration-500 ${i === active ? "w-7 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
-                  />
-                ))}
-              </div>
-
-              {/* scene */}
-              <div className="absolute inset-0">
-                <div className="absolute left-1/2 top-1/2 h-[440px] w-[480px] -translate-x-1/2 -translate-y-1/2 scale-[.68] sm:scale-90 lg:scale-[.86] xl:scale-100">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={active}
-                      className="absolute inset-0"
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.03, filter: "blur(6px)" }}
-                      transition={{ duration: 0.45, ease }}
-                    >
-                      {SCENES[active]()}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              <p className="absolute inset-x-5 bottom-5 text-[13px] font-semibold text-white/85">{REASONS[active].title}</p>
-            </div>
+            <CarHive active={active} total={REASONS.length} onPick={setActive} title={REASONS[active].title} scene={SCENES[active]()} reduce={!!reduce} live={inView} />
           </motion.div>
         </div>
       </div>
